@@ -1,6 +1,6 @@
 {
-  "name": "ultrareport-pro",
-  "compatibility_date": "2026-09-01",
+  "name": "ultra",
+  "compatibility_date": "2025-05-01",
   "build": {
     "command": "npm run build"
   },
