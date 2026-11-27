@@ -1,0 +1,8 @@
+{
+  "name": "UltraReport Pro",
+  "description": "Fast USG reporting and MS Word-style A4 page setup editor with patient entry, doctor referral list, and print-ready formatting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

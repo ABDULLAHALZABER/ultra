@@ -1,0 +1,3068 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UltraReport Pro - Fast USG Reporting &amp; Word Formatting</title>
+    <style>
+        /* =========================================================
+           ZERO-DEPENDENCY ULTRA-FAST CSS (INSTANT LOAD & ZERO LAG)
+           ========================================================= */
+        :root {
+            --bg-workspace: #1e293b;
+            --bg-header: #0f172a;
+            --bg-ribbon: #f3f4f6;
+            --border-ribbon: #d1d5db;
+            --text-dark: #111827;
+            --accent: #059669;
+            --accent-hover: #047857;
+            --btn-hover: #e5e7eb;
+            --btn-active: #dbeafe;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-workspace);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* ================= TOP NAVIGATION BAR ================= */
+        .top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--bg-header);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+        }
+
+        .nav-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 7px 14px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand-badge {
+            background: var(--accent);
+            color: #fff;
+            font-weight: 800;
+            font-size: 12px;
+            padding: 5px 8px;
+            border-radius: 5px;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-title {
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .brand-sub {
+            font-size: 10px;
+            color: #94a3b8;
+        }
+
+        /* Search / Shortcode Input */
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 240px;
+            max-width: 390px;
+            display: flex;
+            align-items: center;
+            background: #1e293b;
+            border: 1px solid #475569;
+            border-radius: 5px;
+        }
+
+        .search-wrap:focus-within {
+            border-color: #10b981;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+        }
+
+        .search-tag {
+            font-size: 10px;
+            font-weight: 700;
+            color: #94a3b8;
+            padding: 0 8px;
+        }
+
+        #searchInput {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 12.5px;
+            padding: 6px 6px;
+            outline: none;
+        }
+
+        #searchInput::placeholder {
+            color: #94a3b8;
+        }
+
+        .list-btn {
+            background: #334155;
+            color: #f8fafc;
+            border: none;
+            border-left: 1px solid #475569;
+            padding: 6px 10px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 0 4px 4px 0;
+            white-space: nowrap;
+        }
+
+        .list-btn:hover {
+            background: #475569;
+        }
+
+        /* Dropdown Menu */
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            color: #111827;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            max-height: 360px;
+            overflow-y: auto;
+            z-index: 200;
+        }
+
+        .dropdown-menu.open {
+            display: block;
+        }
+
+        .dd-cat {
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+        }
+
+        .dd-item {
+            width: 100%;
+            text-align: left;
+            background: #fff;
+            border: none;
+            border-bottom: 1px solid #f1f5f9;
+            padding: 6px 10px;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .dd-item:hover, .dd-item.highlight {
+            background: #ecfdf5;
+        }
+
+        .dd-code {
+            font-family: Consolas, monospace;
+            font-weight: 700;
+            font-size: 11px;
+            background: #0f172a;
+            color: #34d399;
+            padding: 2px 6px;
+            border-radius: 3px;
+            min-width: 56px;
+            text-align: center;
+            display: inline-block;
+        }
+
+        /* Top Action Buttons */
+        .nav-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .act-btn {
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: #f1f5f9;
+            padding: 5px 9px;
+            border-radius: 5px;
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: background 0.12s;
+        }
+
+        .act-btn:hover {
+            background: #334155;
+        }
+
+        .act-btn.save {
+            background: #059669;
+            border-color: #059669;
+            color: #fff;
+        }
+
+        .act-btn.save:hover {
+            background: #047857;
+        }
+
+        .act-btn.saved {
+            background: #4f46e5;
+            border-color: #4f46e5;
+            color: #fff;
+        }
+
+        .act-btn.saved:hover {
+            background: #4338ca;
+        }
+
+        .act-btn.print {
+            background: #f59e0b;
+            border-color: #f59e0b;
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        .act-btn.print:hover {
+            background: #fbbf24;
+        }
+
+        .pad-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            padding: 5px 8px;
+            border-radius: 5px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .pad-mode-group {
+            display: inline-flex;
+            background: #1e293b;
+            border: 1px solid #475569;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .pad-mode-btn {
+            background: transparent;
+            color: #cbd5e1;
+            border: none;
+            padding: 5px 9px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.12s, color 0.12s;
+        }
+
+        .pad-mode-btn:hover {
+            background: #334155;
+            color: #fff;
+        }
+
+        .pad-mode-btn.active {
+            background: #0284c7;
+            color: #ffffff;
+        }
+
+        .nudge-btn {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 3px;
+            height: 22px;
+            padding: 0 6px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            color: #0f172a;
+        }
+
+        .nudge-btn:hover {
+            background: #e2e8f0;
+        }
+
+        /* Quick Shortcode Pills Strip */
+        .pills-strip {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 5px 14px;
+            background: #162032;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .pills-strip::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .pills-strip::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 2px;
+        }
+
+        .pill-btn {
+            background: #273549;
+            color: #e2e8f0;
+            border: 1px solid #334155;
+            border-radius: 4px;
+            padding: 2px 7px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .pill-btn:hover {
+            background: #059669;
+            color: #fff;
+            border-color: #059669;
+        }
+
+        .pill-btn.active {
+            background: #059669;
+            color: #fff;
+            border-color: #34d399;
+            font-weight: 700;
+        }
+
+        .pill-btn.abn {
+            background: #451a03;
+            border-color: #78350f;
+            color: #fde68a;
+        }
+
+        .pill-btn.abn:hover, .pill-btn.abn.active {
+            background: #d97706;
+            color: #fff;
+            border-color: #fbbf24;
+        }
+
+        /* ================= MS WORD STYLE RIBBON TOOLBAR ================= */
+        .ribbon-tabs-bar {
+            background: #1e293b;
+            border-bottom: 1px solid #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 2px 12px 0 12px;
+            user-select: none;
+        }
+
+        .ribbon-tabs-left {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .rb-tab {
+            background: transparent;
+            color: #cbd5e1;
+            border: 1px solid transparent;
+            border-bottom: none;
+            padding: 4px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 4px 4px 0 0;
+            cursor: pointer;
+            transition: background 0.1s, color 0.1s;
+        }
+
+        .rb-tab:hover {
+            background: #334155;
+            color: #ffffff;
+        }
+
+        .rb-tab.active {
+            background: var(--bg-ribbon);
+            color: #0f172a;
+            border-color: #cbd5e1;
+        }
+
+        .ribbon-hide-btn {
+            background: #334155;
+            color: #e2e8f0;
+            border: 1px solid #475569;
+            border-radius: 4px;
+            padding: 2px 9px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 2px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .ribbon-hide-btn:hover {
+            background: #475569;
+            color: #ffffff;
+        }
+
+        .word-ribbon {
+            background: var(--bg-ribbon);
+            border-bottom: 1px solid var(--border-ribbon);
+            padding: 4px 10px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: stretch;
+            gap: 6px;
+            color: #1f2937;
+            user-select: none;
+        }
+
+        .word-ribbon.hidden-panel {
+            display: none !important;
+        }
+
+        .ribbon-group {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 2px 8px 1px 4px;
+            border-right: 1px solid #d1d5db;
+        }
+
+        .ribbon-group:last-child {
+            border-right: none;
+        }
+
+        .ribbon-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .ribbon-row {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .ribbon-label {
+            font-size: 9.5px;
+            color: #6b7280;
+            text-align: center;
+            margin-top: 2px;
+            letter-spacing: 0.2px;
+        }
+
+        .rb-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 3px;
+            color: #1f2937;
+            height: 24px;
+            min-width: 24px;
+            padding: 0 5px;
+            font-size: 12px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            position: relative;
+        }
+
+        .rb-btn:hover {
+            background: var(--btn-hover);
+            border-color: #cbd5e1;
+        }
+
+        .rb-btn.active {
+            background: var(--btn-active);
+            border-color: #93c5fd;
+            color: #1d4ed8;
+        }
+
+        .rb-btn-tall {
+            height: 48px;
+            flex-direction: column;
+            padding: 2px 7px;
+            font-size: 11px;
+        }
+
+        .rb-select {
+            height: 24px;
+            border: 1px solid #cbd5e1;
+            border-radius: 3px;
+            background: #ffffff;
+            color: #111827;
+            font-size: 11.5px;
+            padding: 0 4px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .rb-select:hover {
+            border-color: #94a3b8;
+        }
+
+        .rb-sep {
+            width: 1px;
+            height: 18px;
+            background: #d1d5db;
+            margin: 0 2px;
+        }
+
+        /* Color Input Wrapper inside Ribbon Button */
+        .color-btn-wrap {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid transparent;
+            border-radius: 3px;
+            height: 24px;
+            padding: 0 2px;
+        }
+
+        .color-btn-wrap:hover {
+            background: var(--btn-hover);
+            border-color: #cbd5e1;
+        }
+
+        .color-swatch-bar {
+            display: block;
+            width: 14px;
+            height: 3px;
+            margin-top: 1px;
+        }
+
+        .hidden-color-picker {
+            width: 14px;
+            height: 20px;
+            border: none;
+            padding: 0;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        /* Change Case & Line Spacing Popover */
+        .rb-dropdown-wrap {
+            position: relative;
+            display: inline-block;
+        }
+
+        .rb-popover {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+            min-width: 145px;
+            z-index: 300;
+            padding: 3px 0;
+        }
+
+        .rb-popover.open {
+            display: block;
+        }
+
+        .rb-pop-item {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            padding: 5px 10px;
+            font-size: 11.5px;
+            color: #111827;
+            cursor: pointer;
+        }
+
+        .rb-pop-item:hover {
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        .rb-pop-item.selected {
+            background: #dbeafe;
+            font-weight: 700;
+            color: #1d4ed8;
+        }
+
+        /* Page Layout Numeric Spinners & Inputs */
+        .pl-field-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 5px;
+            font-size: 11.5px;
+            color: #1f2937;
+        }
+
+        .pl-num-input {
+            width: 58px;
+            height: 22px;
+            border: 1px solid #cbd5e1;
+            border-radius: 3px;
+            padding: 0 4px;
+            font-size: 11.5px;
+            background: #ffffff;
+            color: #111827;
+        }
+
+        .custom-margin-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            padding: 6px 8px;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 3px;
+            font-size: 10.5px;
+        }
+
+        .custom-margin-grid input {
+            width: 44px;
+            border: 1px solid #cbd5e1;
+            border-radius: 2px;
+            padding: 1px 3px;
+            font-size: 11px;
+        }
+
+        /* ================= SINGLE A4 PRINT SHEET ================= */
+        .workspace-area {
+            padding: 18px 12px 45px 12px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .a4-page {
+            width: 210mm;
+            min-height: 297mm;
+            background: #ffffff;
+            color: #000000;
+            padding: 13mm 15mm;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 13.5px;
+            line-height: 1.45;
+            position: relative;
+            transition: width 0.15s ease, padding 0.15s ease;
+        }
+
+        .a4-page.hyphen-auto {
+            hyphens: auto;
+            -webkit-hyphens: auto;
+        }
+
+        /* Two-Column Findings Layout Mode */
+        #findingsList.two-columns {
+            column-count: 2;
+            column-gap: 22px;
+            column-rule: 1px solid #e2e8f0;
+        }
+
+        #findingsList.two-columns .finding-row {
+            break-inside: avoid;
+        }
+
+        #findingsList.two-columns .organ-col {
+            width: 115px;
+            min-width: 115px;
+        }
+
+        /* Line Numbering Support */
+        #findingsList.show-line-nums {
+            counter-reset: findingLine;
+        }
+
+        #findingsList.show-line-nums .finding-row::before {
+            counter-increment: findingLine;
+            content: counter(findingLine) ".";
+            width: 22px;
+            min-width: 22px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #64748b;
+            padding-top: 2px;
+        }
+
+        /* Manual Page Break Line */
+        .page-break-marker {
+            border-top: 1.5px dashed #94a3b8;
+            margin: 12px 0;
+            text-align: center;
+            font-size: 10px;
+            color: #64748b;
+            position: relative;
+            page-break-after: always;
+            break-after: page;
+        }
+
+        .page-break-marker span {
+            background: #ffffff;
+            padding: 0 8px;
+            position: relative;
+            top: -8px;
+        }
+
+        /* Editable Fields on Screen */
+        [contenteditable="true"] {
+            outline: none;
+            border-radius: 2px;
+            min-width: 24px;
+        }
+
+        [contenteditable="true"]:hover {
+            background-color: rgba(59, 130, 246, 0.06);
+        }
+
+        [contenteditable="true"]:focus {
+            background-color: rgba(59, 130, 246, 0.1);
+            box-shadow: 0 0 0 1px #60a5fa;
+        }
+
+        /* Clinic Letterhead */
+        .clinic-header-zone {
+            position: relative;
+            margin-bottom: 10px;
+            transition: margin-top 0.1s ease, min-height 0.1s ease;
+        }
+
+        .clinic-header {
+            border-bottom: 2px solid #000000;
+            padding-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Clean Pad Mode: Hides letterhead text/border while keeping exact blank space for pre-printed pads */
+        .clinic-header-zone.clean-pad-mode .clinic-header {
+            visibility: hidden;
+        }
+
+        .clean-pad-guide {
+            display: none;
+            position: absolute;
+            inset: 0;
+            border: 1px dashed #94a3b8;
+            background: rgba(241, 245, 249, 0.55);
+            color: #64748b;
+            font-size: 11px;
+            font-weight: 600;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            border-radius: 4px;
+        }
+
+        .clinic-header-zone.clean-pad-mode .clean-pad-guide {
+            display: flex;
+        }
+
+        .clinic-name {
+            font-size: 20px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin: 0;
+            letter-spacing: 0.4px;
+        }
+
+        .clinic-sub {
+            font-size: 11.5px;
+            margin: 2px 0 0 0;
+        }
+
+        .dept-box {
+            text-align: right;
+            font-size: 11px;
+        }
+
+        .dept-badge {
+            border: 1.5px solid #000;
+            padding: 2px 7px;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+
+        /* Patient Demographics Grid (Matching Mayo Hospital Clean Layout) */
+        .patient-box {
+            border-bottom: 2px solid #000000;
+            padding-bottom: 8px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            font-size: 13px;
+        }
+
+        .pt-col-left {
+            width: 58%;
+        }
+
+        .pt-col-right {
+            width: 42%;
+        }
+
+        .pt-row {
+            display: flex;
+            align-items: baseline;
+            margin-bottom: 3px;
+        }
+
+        .pt-lbl {
+            width: 98px;
+            min-width: 98px;
+            font-weight: 700;
+        }
+
+        .pt-col-right .pt-lbl {
+            width: 72px;
+            min-width: 72px;
+        }
+
+        .pt-colon {
+            font-weight: 700;
+            margin-right: 6px;
+        }
+
+        .pt-val {
+            flex: 1;
+            display: inline-block;
+        }
+
+        /* Report Title */
+        .report-title-wrap {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .report-title {
+            font-size: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            display: inline-block;
+            margin: 0;
+            letter-spacing: 0.3px;
+        }
+
+        /* Two-Column Clinical Findings */
+        .finding-row {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 9px;
+            position: relative;
+        }
+
+        .organ-col {
+            width: 165px;
+            min-width: 165px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding-right: 10px;
+        }
+
+        .desc-col {
+            flex: 1;
+            min-height: 18px;
+        }
+
+        .row-del-btn {
+            opacity: 0;
+            background: #fee2e2;
+            color: #dc2626;
+            border: 1px solid #fca5a5;
+            border-radius: 3px;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 0 5px;
+            margin-left: 6px;
+            cursor: pointer;
+            transition: opacity 0.12s;
+        }
+
+        .finding-row:hover .row-del-btn {
+            opacity: 1;
+        }
+
+        .extra-note {
+            margin: 10px 0 8px 0;
+            font-size: 13px;
+        }
+
+        .impression-row {
+            display: flex;
+            align-items: flex-start;
+            margin-top: 12px;
+            padding-top: 6px;
+        }
+
+        .impression-val {
+            flex: 1;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 13.5px;
+        }
+
+        /* Footer & Doctor Signature */
+        .report-footer {
+            margin-top: 28px;
+            padding-top: 10px;
+            position: relative;
+        }
+
+        .sig-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            position: relative;
+            transition: transform 0.1s ease;
+        }
+
+        .sig-box {
+            text-align: center;
+            min-width: 215px;
+            border-top: 1px solid #000000;
+            padding-top: 4px;
+        }
+
+        .sig-box.sig-hidden {
+            visibility: hidden;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 16px;
+            right: 16px;
+            background: #0f172a;
+            color: #fff;
+            border: 1px solid #334155;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            display: none;
+            align-items: center;
+            gap: 8px;
+            z-index: 500;
+        }
+
+        .toast.show {
+            display: flex;
+        }
+
+        .toast-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+        }
+
+        /* Saved Reports Modal */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.75);
+            z-index: 400;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 640px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-head {
+            background: #0f172a;
+            color: #fff;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 14px 16px;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        .saved-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: #f8fafc;
+        }
+
+        .saved-item:hover {
+            border-color: #10b981;
+        }
+
+        /* ================= STRICT A4 PRINT STYLES ================= */
+        @media print {
+            body {
+                background: #ffffff !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .clean-pad-guide {
+                display: none !important;
+            }
+            .workspace-area {
+                padding: 0 !important;
+                margin: 0 !important;
+                display: block !important;
+            }
+            .a4-page {
+                width: 100% !important;
+                min-height: auto !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            .page-break-marker {
+                border: none !important;
+                height: 0 !important;
+                margin: 0 !important;
+            }
+            .page-break-marker span {
+                display: none !important;
+            }
+            [contenteditable="true"] {
+                background: transparent !important;
+                box-shadow: none !important;
+            }
+        }
+
+        /* Patient information panel - reference image layout */
+        .patient-info-box {
+            box-sizing: border-box; width:100%; border:1.5px solid #111;
+            padding:10px 18px 9px; margin:0 0 14px; color:#111; background:#fff;
+            font-family:"Times New Roman",Times,serif; font-size:15px; line-height:1.5;
+            display:grid !important;
+            grid-template-columns: 44% 30% 26%;
+            column-gap:0; row-gap:3px;
+            break-inside:avoid; page-break-inside:avoid;
+        }
+        .patient-info-item { display:grid; grid-template-columns:164px 12px minmax(0,1fr); align-items:baseline; min-width:0; }
+        .patient-info-item.col-date { grid-template-columns:96px 12px minmax(0,1fr); }
+        .patient-info-item.col-short { grid-template-columns:58px 12px minmax(0,1fr); }
+        .patient-info-label { white-space:nowrap; }
+        .patient-info-colon { text-align:center; font-weight:400; }
+        .patient-info-value { min-width:0; font-weight:700; overflow-wrap:anywhere; word-break:normal; }
+        .patient-info-referral { grid-column:1 / -1; grid-template-columns:164px 12px minmax(0,1fr); margin-top:1px; }
+        .patient-info-referral .patient-info-value { line-height:1.45; }
+        @media print {
+            .patient-info-box { display:grid !important; border:1.5px solid #111 !important; color:#000 !important; background:#fff !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+        }
+        .patient-entry-backdrop {
+            display:none; position:fixed; inset:0; z-index:10000;
+            background:rgba(2,6,23,.72); padding:18px; overflow:auto;
+            align-items:flex-start; justify-content:center;
+        }
+        .patient-entry-backdrop.open { display:flex; }
+        .patient-entry-card {
+            width:min(920px,100%); background:#fff; border-radius:12px;
+            box-shadow:0 20px 60px rgba(0,0,0,.35); overflow:hidden;
+            color:#0f172a; font-family:Arial,sans-serif; margin:20px auto;
+        }
+        .patient-entry-head {
+            background:#0f172a; color:#fff; padding:16px 20px;
+            display:flex; justify-content:space-between; align-items:center;
+        }
+        .patient-entry-head h2 { margin:0; font-size:18px; }
+        .patient-entry-body { padding:20px; }
+        .patient-form-grid {
+            display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px;
+        }
+        .patient-form-field { display:flex; flex-direction:column; gap:5px; }
+        .patient-form-field.wide { grid-column:1/-1; }
+        .patient-form-field label { font-size:12px; font-weight:700; color:#334155; }
+        .patient-form-field input, .patient-form-field select {
+            width:100%; border:1px solid #cbd5e1; border-radius:6px;
+            padding:10px; font-size:13px; background:#fff; color:#0f172a;
+        }
+        .patient-entry-actions { display:flex; gap:8px; justify-content:flex-end; margin-top:16px; flex-wrap:wrap; }
+        .patient-list-wrap { border-top:1px solid #e2e8f0; margin-top:18px; padding-top:14px; }
+        .patient-list-row {
+            display:flex; justify-content:space-between; align-items:center; gap:10px;
+            padding:9px 10px; border:1px solid #e2e8f0; border-radius:7px; margin-top:7px;
+            font-size:12px;
+        }
+        .patient-list-row strong { display:block; font-size:13px; }
+        .patient-entry-close { background:transparent;border:0;color:white;font-size:24px;cursor:pointer; }
+        .doctor-tools { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto; gap:8px; align-items:end; margin-top:9px; }
+        .doctor-tools select,.doctor-tools input { min-width:0; width:100%; border:1px solid #cbd5e1; border-radius:6px; padding:9px; font-size:12px; background:#fff; color:#0f172a; }
+        .doctor-tools button { white-space:nowrap; }
+        .doctor-help { font-size:11px; color:#64748b; margin-top:5px; }
+
+        @media (max-width:700px) {
+            .patient-info-box { grid-template-columns:1fr 1fr; font-size:12px; column-gap:8px; padding:8px; }
+            .patient-info-referral { grid-column:1/-1; }
+            .patient-form-grid { grid-template-columns:1fr 1fr; }
+            .doctor-tools { grid-template-columns:1fr 1fr; }
+            .doctor-tools button { grid-column:1/-1; }
+        }
+        @media (max-width:460px) {
+            .patient-info-box { grid-template-columns:1fr; }
+            .patient-form-grid { grid-template-columns:1fr; }
+            .doctor-tools { grid-template-columns:1fr; }
+            .doctor-tools button { grid-column:auto; }
+            .patient-form-field.wide { grid-column:auto; }
+        }
+
+    </style>
+    <style id="dynamicPagePrintStyle">
+        @page {
+            size: A4 portrait;
+            margin: 10mm 12mm;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================================
+         TOP HEADER + MS WORD FORMATTING RIBBON (HIDDEN ON PRINT)
+         ========================================================= -->
+    <header class="top-bar no-print">
+        <!-- Row 1: Search Shortcode, Template List & Action Buttons -->
+        <div class="nav-row">
+            <div class="brand-box">
+                <span class="brand-badge">USG</span>
+                <div>
+                    <div class="brand-title">UltraReport Pro</div>
+                    <div class="brand-sub">Single-Page Fast Editor</div>
+                </div>
+            </div>
+
+            <!-- Shortcode / List Search -->
+            <div class="search-wrap" id="searchContainer">
+                <span class="search-tag">CODE:</span>
+                <input type="text" id="searchInput" placeholder="Type WA-M, KUB, PG, EP, HBS, FAT, GS... &amp; Enter" autocomplete="off">
+                <button type="button" class="list-btn" id="allListBtn">All List ▾</button>
+                <div class="dropdown-menu" id="templateDropdown"><div class="dd-cat">Abdomen &amp; General</div>
+                        <button type="button" class="dd-item " onclick="loadTemplate('WA-M')">
+                            <span><span class="dd-code">WA-M</span> &nbsp;<b>USG Whole Abdomen (Male)</b></span>
+                            
+                        </button>
+                        <button type="button" class="dd-item " onclick="loadTemplate('WA-F')">
+                            <span><span class="dd-code">WA-F</span> &nbsp;<b>USG Whole Abdomen (Female)</b></span>
+                            
+                        </button>
+                        <button type="button" class="dd-item " onclick="loadTemplate('HBS')">
+                            <span><span class="dd-code">HBS</span> &nbsp;<b>USG Hepatobiliary System (Upper Abdomen)</b></span>
+                            
+                        </button><div class="dd-cat">Urology &amp; KUB</div>
+                        <button type="button" class="dd-item " onclick="loadTemplate('KUB')">
+                            <span><span class="dd-code">KUB</span> &nbsp;<b>USG KUB Region (with PVRU)</b></span>
+                            
+                        </button>
+                        <button type="button" class="dd-item " onclick="loadTemplate('LA-M')">
+                            <span><span class="dd-code">LA-M</span> &nbsp;<b>USG Lower Abdomen (Male)</b></span>
+                            
+                        </button><div class="dd-cat">Gynecology &amp; Pelvis</div>
+                        <button type="button" class="dd-item " onclick="loadTemplate('LA-F')">
+                            <span><span class="dd-code">LA-F</span> &nbsp;<b>USG Lower Abdomen / Pelvis (Female)</b></span>
+                            
+                        </button>
+                        <button type="button" class="dd-item " onclick="loadTemplate('TVS')">
+                            <span><span class="dd-code">TVS</span> &nbsp;<b>Transvaginal Sonography (TVS)</b></span>
+                            
+                        </button><div class="dd-cat">Obstetrics &amp; Pregnancy</div>
+                        <button type="button" class="dd-item " onclick="loadTemplate('PG')">
+                            <span><span class="dd-code">PG</span> &nbsp;<b>USG Pregnancy Profile (2nd/3rd Trimester)</b></span>
+                            
+                        </button>
+                        <button type="button" class="dd-item " onclick="loadTemplate('EP')">
+                            <span><span class="dd-code">EP</span> &nbsp;<b>USG Early Pregnancy (1st Trimester)</b></span>
+                            
+                        </button>
+                        <button type="button" class="dd-item " onclick="loadTemplate('BPP')">
+                            <span><span class="dd-code">BPP</span> &nbsp;<b>Fetal Biophysical Profile (BPP)</b></span>
+                            
+                        </button><div class="dd-cat">Small Parts &amp; Special</div>
+                        <button type="button" class="dd-item " onclick="loadTemplate('THY')">
+                            <span><span class="dd-code">THY</span> &nbsp;<b>USG Thyroid Gland &amp; Neck</b></span>
+                            
+                        </button>
+                        <button type="button" class="dd-item " onclick="loadTemplate('BR')">
+                            <span><span class="dd-code">BR</span> &nbsp;<b>USG Bilateral Breasts &amp; Axillae</b></span>
+                            
+                        </button>
+                        <button type="button" class="dd-item " onclick="loadTemplate('SCR')">
+                            <span><span class="dd-code">SCR</span> &nbsp;<b>USG Scrotum &amp; Testes</b></span>
+                            
+                        </button>
+                        <button type="button" class="dd-item " onclick="loadTemplate('PED')">
+                            <span><span class="dd-code">PED</span> &nbsp;<b>USG Whole Abdomen (Pediatric / Child)</b></span>
+                            
+                        </button><div class="dd-cat">Common Abnormal Presets</div>
+                        <button type="button" class="dd-item " onclick="loadTemplate('FAT')">
+                            <span><span class="dd-code">FAT</span> &nbsp;<b>[Abnormal] Fatty Liver (Grade I/II)</b></span>
+                            
+                        </button>
+                        <button type="button" class="dd-item " onclick="loadTemplate('GS')">
+                            <span><span class="dd-code">GS</span> &nbsp;<b>[Abnormal] Cholelithiasis (Gallstone)</b></span>
+                            
+                        </button>
+                        <button type="button" class="dd-item " onclick="loadTemplate('RS')">
+                            <span><span class="dd-code">RS</span> &nbsp;<b>[Abnormal] Renal Stone &amp; Hydronephrosis</b></span>
+                            
+                        </button>
+                        <button type="button" class="dd-item " onclick="loadTemplate('BPH')">
+                            <span><span class="dd-code">BPH</span> &nbsp;<b>[Abnormal] Prostatomegaly (BPH)</b></span>
+                            
+                        </button>
+                        <button type="button" class="dd-item " onclick="loadTemplate('PCOD')">
+                            <span><span class="dd-code">PCOD</span> &nbsp;<b>[Abnormal] Bilateral PCOD</b></span>
+                            
+                        </button>
+                        <button type="button" class="dd-item " onclick="loadTemplate('FIB')">
+                            <span><span class="dd-code">FIB</span> &nbsp;<b>[Abnormal] Uterine Fibroid (Leiomyoma)</b></span>
+                            
+                        </button>
+                        <button type="button" class="dd-item " onclick="loadTemplate('APP')">
+                            <span><span class="dd-code">APP</span> &nbsp;<b>[Abnormal] Acute Appendicitis</b></span>
+                            
+                        </button></div>
+            </div>
+
+            <!-- Primary Actions -->
+            <div class="nav-actions">
+                <div class="pad-mode-group" title="Switch between Full Lab Report Pad and Blank Clean Pad for pre-printed stationery">
+                    <button type="button" class="pad-mode-btn" id="btnLabPad" onclick="setPadMode('lab')">Lab Report Pad</button>
+                    <button type="button" class="pad-mode-btn active" id="btnCleanPad" onclick="setPadMode('clean')">Clean Pad (Blank)</button>
+                </div>
+                <button type="button" class="act-btn" id="topSigToggleBtn" onclick="toggleSignatureVisibility()" title="Show or Hide Doctor Signature">Sig: ON</button>
+                <button type="button" class="act-btn" style="background:#0e7490;border-color:#0e7490;" onclick="openPatientEntry()">Patient Entry</button>
+                <button type="button" class="act-btn" onclick="openPatientEntry()">Select Patient</button>
+                <button type="button" class="act-btn" onclick="addOrganRow()">+ Add Line</button>
+                <button type="button" class="act-btn" onclick="resetCurrentTemplate()" title="Reset current template text">Reset</button>
+                <button type="button" class="act-btn saved" onclick="openSavedModal()">Saved (<span id="savedCount">0</span>)</button>
+                <button type="button" class="act-btn save" onclick="saveReport()">Save</button>
+                <button type="button" class="act-btn print" onclick="window.print()">Print A4</button>
+            </div>
+        </div>
+
+        <!-- Row 2: Instant Clickable Shortcode Pills -->
+        <div class="pills-strip" id="pillsStrip"><button type="button" class="pill-btn active" data-code="WA-M" onclick="loadTemplate('WA-M')">WA-M</button><button type="button" class="pill-btn " data-code="WA-F" onclick="loadTemplate('WA-F')">WA-F</button><button type="button" class="pill-btn " data-code="HBS" onclick="loadTemplate('HBS')">HBS</button><button type="button" class="pill-btn " data-code="KUB" onclick="loadTemplate('KUB')">KUB</button><button type="button" class="pill-btn " data-code="LA-F" onclick="loadTemplate('LA-F')">LA-F</button><button type="button" class="pill-btn " data-code="LA-M" onclick="loadTemplate('LA-M')">LA-M</button><button type="button" class="pill-btn " data-code="PG" onclick="loadTemplate('PG')">PG</button><button type="button" class="pill-btn " data-code="EP" onclick="loadTemplate('EP')">EP</button><button type="button" class="pill-btn " data-code="BPP" onclick="loadTemplate('BPP')">BPP</button><button type="button" class="pill-btn " data-code="TVS" onclick="loadTemplate('TVS')">TVS</button><button type="button" class="pill-btn " data-code="THY" onclick="loadTemplate('THY')">THY</button><button type="button" class="pill-btn " data-code="BR" onclick="loadTemplate('BR')">BR</button><button type="button" class="pill-btn " data-code="SCR" onclick="loadTemplate('SCR')">SCR</button><button type="button" class="pill-btn " data-code="PED" onclick="loadTemplate('PED')">PED</button><button type="button" class="pill-btn abn" data-code="FAT" onclick="loadTemplate('FAT')">FAT</button><button type="button" class="pill-btn abn" data-code="GS" onclick="loadTemplate('GS')">GS</button><button type="button" class="pill-btn abn" data-code="RS" onclick="loadTemplate('RS')">RS</button><button type="button" class="pill-btn abn" data-code="BPH" onclick="loadTemplate('BPH')">BPH</button><button type="button" class="pill-btn abn" data-code="PCOD" onclick="loadTemplate('PCOD')">PCOD</button><button type="button" class="pill-btn abn" data-code="FIB" onclick="loadTemplate('FIB')">FIB</button><button type="button" class="pill-btn abn" data-code="APP" onclick="loadTemplate('APP')">APP</button></div>
+
+        <!-- Row 3: MS WORD RIBBON TABS (HOME / PAGE LAYOUT / HIDE-UNHIDE) -->
+        <div class="ribbon-tabs-bar">
+            <div class="ribbon-tabs-left">
+                <button type="button" class="rb-tab" id="tabHomeBtn" onclick="switchRibbonTab('home')" ondblclick="toggleRibbonCollapse()">Home</button>
+                <button type="button" class="rb-tab active" id="tabLayoutBtn" onclick="switchRibbonTab('layout')" ondblclick="toggleRibbonCollapse()">Page Layout</button>
+            </div>
+            <button type="button" class="ribbon-hide-btn" id="ribbonHideBtn" onclick="toggleRibbonCollapse()" title="Hide or Unhide Ribbon Toolbar">
+                <span id="ribbonHideIcon">▲</span>
+                <span id="ribbonHideText">Hide Ribbon</span>
+            </button>
+        </div>
+
+        <!-- TAB 1: HOME RIBBON PANEL -->
+        <div class="word-ribbon hidden-panel" id="homeRibbonPanel">
+            
+            <!-- 1. CLIPBOARD GROUP -->
+            <div class="ribbon-group">
+                <div class="ribbon-row">
+                    <button type="button" class="rb-btn rb-btn-tall" onmousedown="event.preventDefault()" onclick="execPaste()" title="Paste (Ctrl+V)">
+                        <span style="font-size:16px;">📋</span>
+                        <span>Paste</span>
+                    </button>
+                    <div class="ribbon-controls">
+                        <button type="button" class="rb-btn" onmousedown="event.preventDefault()" onclick="execWordCmd('cut')" title="Cut (Ctrl+X)">✂ Cut</button>
+                        <button type="button" class="rb-btn" onmousedown="event.preventDefault()" onclick="execWordCmd('copy')" title="Copy (Ctrl+C)">📄 Copy</button>
+                        <button type="button" class="rb-btn" id="formatPainterBtn" onmousedown="event.preventDefault()" onclick="toggleFormatPainter()" title="Format Painter (Copy formatting and click target text)">🖌 Format Painter</button>
+                    </div>
+                </div>
+                <div class="ribbon-label">Clipboard</div>
+            </div>
+
+            <!-- 2. FONT GROUP -->
+            <div class="ribbon-group">
+                <div class="ribbon-controls">
+                    <!-- Font Row 1: Family, Size, Grow/Shrink, Change Case, Clear Formatting -->
+                    <div class="ribbon-row">
+                        <select id="fontFamilySelect" class="rb-select" style="width:122px;" onchange="applyFontFamily(this.value)" title="Font Family">
+                            <option value="Arial, Helvetica, sans-serif">Arial</option>
+                            <option value="Calibri, sans-serif">Calibri (Body)</option>
+                            <option value="'Times New Roman', Times, serif">Times New Roman</option>
+                            <option value="'Segoe UI', sans-serif">Segoe UI</option>
+                            <option value="Georgia, serif">Georgia</option>
+                            <option value="Verdana, sans-serif">Verdana</option>
+                            <option value="'Courier New', monospace">Courier New</option>
+                        </select>
+
+                        <select id="fontSizeSelect" class="rb-select" style="width:52px;" onchange="applyFontSizePt(this.value)" title="Font Size (pt)">
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                            <option value="10.5" selected="">11</option>
+                            <option value="12">12</option>
+                            <option value="13">13</option>
+                            <option value="14">14</option>
+                            <option value="16">16</option>
+                            <option value="18">18</option>
+                            <option value="20">20</option>
+                            <option value="24">24</option>
+                        </select>
+
+                        <button type="button" class="rb-btn" onmousedown="event.preventDefault()" onclick="stepFontSize(1)" title="Increase Font Size"><b>A</b><span style="font-size:9px;vertical-align:top;">▲</span></button>
+                        <button type="button" class="rb-btn" onmousedown="event.preventDefault()" onclick="stepFontSize(-1)" title="Decrease Font Size"><b>A</b><span style="font-size:8px;vertical-align:top;">▼</span></button>
+
+                        <!-- Change Case (Aa) -->
+                        <div class="rb-dropdown-wrap">
+                            <button type="button" class="rb-btn" onmousedown="event.preventDefault()" onclick="togglePopover('casePopover')" title="Change Case">Aa ▾</button>
+                            <div class="rb-popover" id="casePopover">
+                                <button type="button" class="rb-pop-item" onmousedown="event.preventDefault()" onclick="changeTextCase('sentence')">Sentence case.</button>
+                                <button type="button" class="rb-pop-item" onmousedown="event.preventDefault()" onclick="changeTextCase('lower')">lowercase</button>
+                                <button type="button" class="rb-pop-item" onmousedown="event.preventDefault()" onclick="changeTextCase('upper')">UPPERCASE</button>
+                                <button type="button" class="rb-pop-item" onmousedown="event.preventDefault()" onclick="changeTextCase('capitalize')">Capitalize Each Word</button>
+                            </div>
+                        </div>
+
+                        <button type="button" class="rb-btn" onmousedown="event.preventDefault()" onclick="execWordCmd('removeFormat')" title="Clear All Formatting">A<span style="color:#ec4899;font-size:10px;">⌫</span></button>
+                    </div>
+
+                    <!-- Font Row 2: B, I, U, abc, x2, x^2, Highlight, Font Color -->
+                    <div class="ribbon-row">
+                        <button type="button" class="rb-btn active" id="btnBold" onmousedown="event.preventDefault()" onclick="execWordCmd('bold')" title="Bold (Ctrl+B)"><b>B</b></button>
+                        <button type="button" class="rb-btn" id="btnItalic" onmousedown="event.preventDefault()" onclick="execWordCmd('italic')" title="Italic (Ctrl+I)"><i>I</i></button>
+                        <button type="button" class="rb-btn" id="btnUnderline" onmousedown="event.preventDefault()" onclick="execWordCmd('underline')" title="Underline (Ctrl+U)"><u>U</u></button>
+                        <button type="button" class="rb-btn" id="btnStrike" onmousedown="event.preventDefault()" onclick="execWordCmd('strikeThrough')" title="Strikethrough"><s>abc</s></button>
+                        <button type="button" class="rb-btn" id="btnSub" onmousedown="event.preventDefault()" onclick="execWordCmd('subscript')" title="Subscript">x<sub>2</sub></button>
+                        <button type="button" class="rb-btn" id="btnSup" onmousedown="event.preventDefault()" onclick="execWordCmd('superscript')" title="Superscript">x<sup>2</sup></button>
+
+                        <span class="rb-sep"></span>
+
+                        <!-- Text Highlight Color -->
+                        <div class="color-btn-wrap" title="Text Highlight Color">
+                            <button type="button" class="rb-btn" style="padding:0 3px;" onmousedown="event.preventDefault()" onclick="applyHighlightColor(document.getElementById('highlightPicker').value)">
+                                <span style="font-size:11px;line-height:1;">ab<span class="color-swatch-bar" id="hlBar" style="background:#ffff00;"></span></span>
+                            </button>
+                            <input type="color" id="highlightPicker" class="hidden-color-picker" value="#ffff00" onchange="document.getElementById('hlBar').style.background=this.value; applyHighlightColor(this.value)">
+                        </div>
+
+                        <!-- Font Color -->
+                        <div class="color-btn-wrap" title="Font Color">
+                            <button type="button" class="rb-btn" style="padding:0 3px;" onmousedown="event.preventDefault()" onclick="applyFontColor(document.getElementById('fontColorPicker').value)">
+                                <span style="font-weight:700;font-size:12px;line-height:1;">A<span class="color-swatch-bar" id="fcBar" style="background:#dc2626;"></span></span>
+                            </button>
+                            <input type="color" id="fontColorPicker" class="hidden-color-picker" value="#dc2626" onchange="document.getElementById('fcBar').style.background=this.value; applyFontColor(this.value)">
+                        </div>
+                    </div>
+                </div>
+                <div class="ribbon-label">Font</div>
+            </div>
+
+            <!-- 3. PARAGRAPH GROUP -->
+            <div class="ribbon-group">
+                <div class="ribbon-controls">
+                    <!-- Paragraph Row 1: Bullets, Numbering, Indent, Sort -->
+                    <div class="ribbon-row">
+                        <button type="button" class="rb-btn" onmousedown="event.preventDefault()" onclick="execWordCmd('insertUnorderedList')" title="Bullets">•≡</button>
+                        <button type="button" class="rb-btn" onmousedown="event.preventDefault()" onclick="execWordCmd('insertOrderedList')" title="Numbering">1≡</button>
+                        <span class="rb-sep"></span>
+                        <button type="button" class="rb-btn" onmousedown="event.preventDefault()" onclick="execWordCmd('outdent')" title="Decrease Indent">⇤</button>
+                        <button type="button" class="rb-btn" onmousedown="event.preventDefault()" onclick="execWordCmd('indent')" title="Increase Indent">⇥</button>
+                        <span class="rb-sep"></span>
+                        <button type="button" class="rb-btn" onmousedown="event.preventDefault()" onclick="toggleImpressionBox()" title="Toggle Border Box on Impression">田 Box</button>
+                    </div>
+
+                    <!-- Paragraph Row 2: Align Left, Center, Right, Justify, Line Spacing, Shading -->
+                    <div class="ribbon-row">
+                        <button type="button" class="rb-btn" onmousedown="event.preventDefault()" onclick="execWordCmd('justifyLeft')" title="Align Left">⫷</button>
+                        <button type="button" class="rb-btn" onmousedown="event.preventDefault()" onclick="execWordCmd('justifyCenter')" title="Center">≡</button>
+                        <button type="button" class="rb-btn" onmousedown="event.preventDefault()" onclick="execWordCmd('justifyRight')" title="Align Right">⫸</button>
+                        <button type="button" class="rb-btn" onmousedown="event.preventDefault()" onclick="execWordCmd('justifyFull')" title="Justify">≣</button>
+
+                        <span class="rb-sep"></span>
+
+                        <!-- Line & Paragraph Spacing -->
+                        <div class="rb-dropdown-wrap">
+                            <button type="button" class="rb-btn" onmousedown="event.preventDefault()" onclick="togglePopover('spacingPopover')" title="Line Spacing">↕≡ ▾</button>
+                            <div class="rb-popover" id="spacingPopover">
+                                <button type="button" class="rb-pop-item" onmousedown="event.preventDefault()" onclick="setReportLineSpacing('1.15')">1.0 (Compact)</button>
+                                <button type="button" class="rb-pop-item" onmousedown="event.preventDefault()" onclick="setReportLineSpacing('1.3')">1.15 (Tight)</button>
+                                <button type="button" class="rb-pop-item" onmousedown="event.preventDefault()" onclick="setReportLineSpacing('1.45')">1.45 (Standard)</button>
+                                <button type="button" class="rb-pop-item" onmousedown="event.preventDefault()" onclick="setReportLineSpacing('1.7')">1.7 (Relaxed)</button>
+                                <button type="button" class="rb-pop-item" onmousedown="event.preventDefault()" onclick="setReportLineSpacing('2.0')">2.0 (Double)</button>
+                            </div>
+                        </div>
+
+                        <!-- Shading (Block Background) -->
+                        <div class="color-btn-wrap" title="Paragraph Shading">
+                            <button type="button" class="rb-btn" style="padding:0 3px;" onmousedown="event.preventDefault()" onclick="applyBlockShading(document.getElementById('shadingPicker').value)">
+                                <span style="font-size:11px;line-height:1;">🪣<span class="color-swatch-bar" id="shBar" style="background:#f3f4f6;"></span></span>
+                            </button>
+                            <input type="color" id="shadingPicker" class="hidden-color-picker" value="#f3f4f6" onchange="document.getElementById('shBar').style.background=this.value; applyBlockShading(this.value)">
+                        </div>
+                    </div>
+                </div>
+                <div class="ribbon-label">Paragraph</div>
+            </div>
+
+        </div>
+
+        <!-- TAB 2: PAGE LAYOUT RIBBON PANEL -->
+        <div class="word-ribbon" id="layoutRibbonPanel">
+
+            <!-- 1. PAGE SETUP GROUP -->
+            <div class="ribbon-group">
+                <div class="ribbon-row" style="align-items:stretch; gap:4px;">
+                    <!-- Margins Dropdown -->
+                    <div class="rb-dropdown-wrap">
+                        <button type="button" class="rb-btn rb-btn-tall" onclick="togglePopover('marginsPopover')" title="Page Margins">
+                            <span style="font-size:15px;">📏</span>
+                            <span>Margins ▾</span>
+                        </button>
+                        <div class="rb-popover" id="marginsPopover" style="min-width:195px;">
+                            <button type="button" class="rb-pop-item selected" id="mg-normal" onclick="setPageMargins(13, 15, 'mg-normal')">Normal (13mm × 15mm)</button>
+                            <button type="button" class="rb-pop-item" id="mg-narrow" onclick="setPageMargins(7, 8, 'mg-narrow')">Narrow (7mm × 8mm)</button>
+                            <button type="button" class="rb-pop-item" id="mg-moderate" onclick="setPageMargins(16, 12, 'mg-moderate')">Moderate (16mm × 12mm)</button>
+                            <button type="button" class="rb-pop-item" id="mg-wide" onclick="setPageMargins(20, 24, 'mg-wide')">Wide (20mm × 24mm)</button>
+                            <div class="custom-margin-grid" onclick="event.stopPropagation()">
+                                <label>Top/Bot (mm): <input type="number" id="customMgTB" value="13" min="2" max="50" onchange="applyCustomMargins()"></label>
+                                <label>Left/Right (mm): <input type="number" id="customMgLR" value="15" min="2" max="50" onchange="applyCustomMargins()"></label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Orientation Dropdown -->
+                    <div class="rb-dropdown-wrap">
+                        <button type="button" class="rb-btn rb-btn-tall" onclick="togglePopover('orientPopover')" title="Page Orientation">
+                            <span style="font-size:15px;">🔄</span>
+                            <span>Orientation ▾</span>
+                        </button>
+                        <div class="rb-popover" id="orientPopover">
+                            <button type="button" class="rb-pop-item selected" id="or-portrait" onclick="setPageOrientation('portrait')">📄 Portrait</button>
+                            <button type="button" class="rb-pop-item" id="or-landscape" onclick="setPageOrientation('landscape')">🖼️ Landscape</button>
+                        </div>
+                    </div>
+
+                    <!-- Size Dropdown -->
+                    <div class="rb-dropdown-wrap">
+                        <button type="button" class="rb-btn rb-btn-tall" onclick="togglePopover('sizePopover')" title="Paper Size">
+                            <span style="font-size:15px;">📐</span>
+                            <span>Size ▾</span>
+                        </button>
+                        <div class="rb-popover" id="sizePopover" style="min-width:175px;">
+                            <button type="button" class="rb-pop-item selected" id="sz-A4" onclick="setPageSize('A4')">A4 (210 × 297 mm)</button>
+                            <button type="button" class="rb-pop-item" id="sz-Letter" onclick="setPageSize('Letter')">Letter (216 × 279 mm)</button>
+                            <button type="button" class="rb-pop-item" id="sz-Legal" onclick="setPageSize('Legal')">Legal (216 × 356 mm)</button>
+                        </div>
+                    </div>
+
+                    <!-- Columns Dropdown -->
+                    <div class="rb-dropdown-wrap">
+                        <button type="button" class="rb-btn rb-btn-tall" onclick="togglePopover('colsPopover')" title="Findings Columns">
+                            <span style="font-size:15px;">📰</span>
+                            <span>Columns ▾</span>
+                        </button>
+                        <div class="rb-popover" id="colsPopover">
+                            <button type="button" class="rb-pop-item selected" id="col-1" onclick="setPageColumns(1)">One Column (Standard)</button>
+                            <button type="button" class="rb-pop-item" id="col-2" onclick="setPageColumns(2)">Two Columns</button>
+                        </div>
+                    </div>
+
+                    <!-- Breaks, Line Numbers, Hyphenation Stack -->
+                    <div class="ribbon-controls" style="justify-content:center; padding-left:4px;">
+                        <div class="rb-dropdown-wrap">
+                            <button type="button" class="rb-btn" onclick="togglePopover('breaksPopover')" title="Page Breaks">↦ Breaks ▾</button>
+                            <div class="rb-popover" id="breaksPopover">
+                                <button type="button" class="rb-pop-item" onclick="insertPageBreak()">Insert Page Break</button>
+                                <button type="button" class="rb-pop-item" onclick="clearPageBreaks()">Remove All Breaks</button>
+                            </div>
+                        </div>
+
+                        <div class="rb-dropdown-wrap">
+                            <button type="button" class="rb-btn" onclick="togglePopover('lineNumPopover')" title="Finding Line Numbers">🔢 Line Numbers ▾</button>
+                            <div class="rb-popover" id="lineNumPopover">
+                                <button type="button" class="rb-pop-item selected" id="ln-none" onclick="setLineNumbers(false)">None</button>
+                                <button type="button" class="rb-pop-item" id="ln-cont" onclick="setLineNumbers(true)">Continuous</button>
+                            </div>
+                        </div>
+
+                        <div class="rb-dropdown-wrap">
+                            <button type="button" class="rb-btn" onclick="togglePopover('hyphenPopover')" title="Word Hyphenation">a- Hyphenation ▾</button>
+                            <div class="rb-popover" id="hyphenPopover">
+                                <button type="button" class="rb-pop-item selected" id="hy-none" onclick="setHyphenation(false)">None</button>
+                                <button type="button" class="rb-pop-item" id="hy-auto" onclick="setHyphenation(true)">Automatic</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ribbon-label">Page Setup</div>
+            </div>
+
+            <!-- 2. PARAGRAPH (INDENT & SPACING) GROUP -->
+            <div class="ribbon-group">
+                <div class="ribbon-row" style="gap:12px; align-items:center; height:48px;">
+                    <!-- Indent Left / Right -->
+                    <div class="ribbon-controls">
+                        <div class="pl-field-row">
+                            <span>⇥ Left (mm):</span>
+                            <input type="number" id="indentLeftInput" class="pl-num-input" value="0" min="0" max="60" step="1" onchange="updateFindingsIndent()">
+                        </div>
+                        <div class="pl-field-row">
+                            <span>⇤ Right (mm):</span>
+                            <input type="number" id="indentRightInput" class="pl-num-input" value="0" min="0" max="60" step="1" onchange="updateFindingsIndent()">
+                        </div>
+                    </div>
+
+                    <span class="rb-sep" style="height:40px;"></span>
+
+                    <!-- Spacing Before / After -->
+                    <div class="ribbon-controls">
+                        <div class="pl-field-row">
+                            <span>↕ Before (pt):</span>
+                            <input type="number" id="spaceBeforeInput" class="pl-num-input" value="0" min="0" max="30" step="1" onchange="updateRowSpacing()">
+                        </div>
+                        <div class="pl-field-row">
+                            <span>↕ After (pt):</span>
+                            <input type="number" id="spaceAfterInput" class="pl-num-input" value="7" min="0" max="30" step="1" onchange="updateRowSpacing()">
+                        </div>
+                    </div>
+                </div>
+                <div class="ribbon-label">Paragraph (Indent &amp; Spacing)</div>
+            </div>
+
+            <!-- 3. LAB PAD, HEADER & SIGNATURE POSITION GROUP -->
+            <div class="ribbon-group">
+                <div class="ribbon-row" style="gap:10px; align-items:center; height:48px;">
+                    <!-- Header Up / Down Control -->
+                    <div class="ribbon-controls">
+                        <div class="pl-field-row">
+                            <span>Header Space (mm):</span>
+                            <button type="button" class="nudge-btn" onclick="nudgeHeaderOffset(-2)" title="Move Header Up (-2mm)">▲ Up</button>
+                            <input type="number" id="headerOffsetInput" class="pl-num-input" style="width:48px;" value="0" min="-10" max="90" step="1" onchange="setHeaderOffset(this.value)">
+                            <button type="button" class="nudge-btn" onclick="nudgeHeaderOffset(2)" title="Move Header Down (+2mm)">▼ Dn</button>
+                        </div>
+                        <div class="pl-field-row">
+                            <span>Signature Pos (mm):</span>
+                            <button type="button" class="nudge-btn" onclick="nudgeSignatureOffset(-2)" title="Move Signature Up (-2mm)">▲ Up</button>
+                            <input type="number" id="sigOffsetInput" class="pl-num-input" style="width:48px;" value="0" min="-60" max="60" step="1" onchange="setSignatureOffset(this.value)">
+                            <button type="button" class="nudge-btn" onclick="nudgeSignatureOffset(2)" title="Move Signature Down (+2mm)">▼ Dn</button>
+                        </div>
+                    </div>
+
+                    <span class="rb-sep" style="height:40px;"></span>
+
+                    <!-- Signature Hide / Show Button -->
+                    <button type="button" class="rb-btn rb-btn-tall" id="ribbonSigToggleBtn" onclick="toggleSignatureVisibility()" title="Show or Hide Signature Block">
+                        <span style="font-size:15px;">✍️</span>
+                        <span id="ribbonSigText">Hide Sig</span>
+                    </button>
+                </div>
+                <div class="ribbon-label">Pad, Header &amp; Signature Position</div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- =========================================================
+         SINGLE ACTIVE A4 REPORT PAGE (ZERO LAG, INSTANT EDIT)
+         ========================================================= -->
+    <main class="workspace-area">
+        <div class="a4-page" id="a4Sheet">
+            <div>
+                <!-- 1. CLINIC / HOSPITAL LETTERHEAD ZONE (SUPPORTS LAB PAD & CLEAN PAD + UP/DOWN OFFSET) -->
+                <div class="clinic-header-zone clean-pad-mode" id="clinicHeaderZone" style="padding-top: 18mm; margin-top: 0mm;">
+                    <div class="clean-pad-guide no-print">CLEAN PAD MODE — Blank Header Space for Pre-Printed Lab Pad (Adjust Up/Down in Page Layout)</div>
+                    <div class="clinic-header" id="clinicHeader">
+                        <div>
+                            <h1 class="clinic-name" id="clinicName" contenteditable="true" onblur="saveClinicHeader()">MAYO DIAGNOSTIC &amp; HOSPITAL</h1>
+                            <p class="clinic-sub" id="clinicAddr" contenteditable="true" onblur="saveClinicHeader()">Hospital Road, Main Town • Tel: 01700-000000, 01800-000000</p>
+                        </div>
+                        <div class="dept-box">
+                            <span class="dept-badge" contenteditable="true">Department of Ultrasonography</span>
+                            <div style="margin-top:3px;" contenteditable="true">High-Resolution 3D/4D Color Doppler</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PATIENT INFORMATION (selected from Patient Entry) -->
+                <section class="patient-info-box" id="patientInfoBox" style="display:grid;">
+                    <div class="patient-info-item"><span class="patient-info-label">Report No</span><span class="patient-info-colon">:</span><span class="patient-info-value" data-patient-field="reportNo"></span></div>
+                    <div class="patient-info-item col-date"><span class="patient-info-label">Date</span><span class="patient-info-colon">:</span><span class="patient-info-value" data-patient-field="date"></span></div>
+                    <div class="patient-info-item col-short"><span class="patient-info-label">Gender</span><span class="patient-info-colon">:</span><span class="patient-info-value" data-patient-field="gender"></span></div>
+                    <div class="patient-info-item"><span class="patient-info-label">Patient Name</span><span class="patient-info-colon">:</span><span class="patient-info-value" data-patient-field="patientName"></span></div>
+                    <div class="patient-info-item col-date"><span class="patient-info-label"> </span><span class="patient-info-colon"></span><span class="patient-info-value"></span></div>
+                    <div class="patient-info-item col-short"><span class="patient-info-label">Age</span><span class="patient-info-colon">:</span><span class="patient-info-value" data-patient-field="age"></span></div>
+                    <div class="patient-info-item"><span class="patient-info-label">Invoice No</span><span class="patient-info-colon">:</span><span class="patient-info-value" data-patient-field="invoiceNo"></span></div>
+                    <div class="patient-info-item col-date"><span class="patient-info-label">Invoice Date</span><span class="patient-info-colon">:</span><span class="patient-info-value" data-patient-field="invoiceDate"></span></div>
+                    <div class="patient-info-item col-short"><span class="patient-info-label">Time</span><span class="patient-info-colon">:</span><span class="patient-info-value" data-patient-field="time"></span></div>
+                    <div class="patient-info-item patient-info-referral"><span class="patient-info-label">Referrals Details</span><span class="patient-info-colon">:</span><span class="patient-info-value" data-patient-field="referrals"></span></div>
+                </section>
+
+                <!-- 3. REPORT TITLE -->
+                <div class="report-title-wrap">
+                    <h2 class="report-title" id="reportTitle" contenteditable="true">ULTRASOUND WHOLE ABDOMEN</h2>
+                </div>
+
+                <!-- 4. CLINICAL FINDINGS CONTAINER (2-COLUMN ALIGNMENT) -->
+                <div id="findingsList"><div class="finding-row" style="margin-top: 0pt; margin-bottom: 7pt;">
+                <div class="organ-col" contenteditable="true">LIVER:</div>
+                <div class="desc-col" contenteditable="true" data-nav="true">Normal in size, shape and parenchymal echotexture. IHBCS are not dilated. Portal vein is normal in caliber. No focal lesion is seen.</div>
+                <button type="button" class="row-del-btn no-print" onclick="this.parentElement.remove()" title="Delete Row">×</button>
+            </div><div class="finding-row" style="margin-top: 0pt; margin-bottom: 7pt;">
+                <div class="organ-col" contenteditable="true">G. BLADDER:</div>
+                <div class="desc-col" contenteditable="true" data-nav="true">Normal in size, shape and echopattern. No calculus or mass lesion detected in the gall bladder. G.B. wall thickness is normal.</div>
+                <button type="button" class="row-del-btn no-print" onclick="this.parentElement.remove()" title="Delete Row">×</button>
+            </div><div class="finding-row" style="margin-top: 0pt; margin-bottom: 7pt;">
+                <div class="organ-col" contenteditable="true">CBD:</div>
+                <div class="desc-col" contenteditable="true" data-nav="true">Normal in caliber. No calculus or mass lesion is seen.</div>
+                <button type="button" class="row-del-btn no-print" onclick="this.parentElement.remove()" title="Delete Row">×</button>
+            </div><div class="finding-row" style="margin-top: 0pt; margin-bottom: 7pt;">
+                <div class="organ-col" contenteditable="true">PANCREAS:</div>
+                <div class="desc-col" contenteditable="true" data-nav="true">Normal in shape, size and echotexture.</div>
+                <button type="button" class="row-del-btn no-print" onclick="this.parentElement.remove()" title="Delete Row">×</button>
+            </div><div class="finding-row" style="margin-top: 0pt; margin-bottom: 7pt;">
+                <div class="organ-col" contenteditable="true">SPLEEN:</div>
+                <div class="desc-col" contenteditable="true" data-nav="true">Normal in shape, size and echotexture. No focal lesion is seen.</div>
+                <button type="button" class="row-del-btn no-print" onclick="this.parentElement.remove()" title="Delete Row">×</button>
+            </div><div class="finding-row" style="margin-top: 0pt; margin-bottom: 7pt;">
+                <div class="organ-col" contenteditable="true">KIDNEY:</div>
+                <div class="desc-col" contenteditable="true" data-nav="true">B/L kidneys show normal shape, size and echotexture. Cortico-medullary differentiation is maintained. No calculus or hydronephrosis is seen.</div>
+                <button type="button" class="row-del-btn no-print" onclick="this.parentElement.remove()" title="Delete Row">×</button>
+            </div><div class="finding-row" style="margin-top: 0pt; margin-bottom: 7pt;">
+                <div class="organ-col" contenteditable="true">U. BLADDER:</div>
+                <div class="desc-col" contenteditable="true" data-nav="true">Lumen is echofree. Wall thickness is normal.</div>
+                <button type="button" class="row-del-btn no-print" onclick="this.parentElement.remove()" title="Delete Row">×</button>
+            </div><div class="finding-row" style="margin-top: 0pt; margin-bottom: 7pt;">
+                <div class="organ-col" contenteditable="true">PROSTATE:</div>
+                <div class="desc-col" contenteditable="true" data-nav="true">Normal in shape, size and echotexture. No focal lesion is seen.</div>
+                <button type="button" class="row-del-btn no-print" onclick="this.parentElement.remove()" title="Delete Row">×</button>
+            </div></div>
+
+                <!-- 5. EXTRA CLINICAL NOTE -->
+                <div class="extra-note" id="extraNoteWrap" style="display: block;">
+                    <div id="extraNote" contenteditable="true" data-nav="true">No evidence of retroperitoneal lymphadenopathy is seen.</div>
+                </div>
+
+                <!-- 6. IMPRESSION SECTION -->
+                <div class="impression-row" id="impressionBox">
+                    <div class="organ-col" style="font-size:14px;">IMPRESSION:</div>
+                    <div class="impression-val" id="reportImpression" contenteditable="true" data-nav="true">NORMAL ULTRASONOGRAPHIC FINDINGS OF THE WHOLE ABDOMEN.</div>
+                </div>
+            </div>
+
+            <!-- 7. DOCTOR SIGNATURE & FOOTER (ALL-TIME EDITABLE + HIDE/SHOW + UP/DOWN) -->
+            <div class="report-footer" id="reportFooter">
+                <div class="sig-flex" id="sigFlexRow">
+                    <div style="font-size:11px;color:#333;" contenteditable="true">
+                        * Clinical correlation is suggested.
+                    </div>
+                    <div class="sig-box" id="sigBox">
+                        <div id="docName" contenteditable="true" onblur="saveClinicHeader()" style="font-weight:700;font-size:13px;">Dr. S. Prakash</div>
+                        <div id="docDegree" contenteditable="true" onblur="saveClinicHeader()" style="font-size:11.5px;">M.B.B.S., M.D. (Radio)</div>
+                        <div id="docReg" contenteditable="true" onblur="saveClinicHeader()" style="font-size:11px;">Consultant Radiologist &amp; Sonologist</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- SEPARATE PATIENT ENTRY PAGE -->
+    <div class="patient-entry-backdrop no-print" id="patientEntryModal">
+        <div class="patient-entry-card">
+            <div class="patient-entry-head">
+                <h2>Patient Entry &amp; Selection</h2>
+                <button type="button" class="patient-entry-close" onclick="closePatientEntry()" aria-label="Close">×</button>
+            </div>
+            <div class="patient-entry-body">
+                <form id="patientEntryForm" onsubmit="savePatientEntry(event)">
+                    <div class="patient-form-grid">
+                        <div class="patient-form-field"><label>Report No</label><input id="ptReportNo" placeholder="Auto generated"></div>
+                        <div class="patient-form-field"><label>Date</label><input id="ptDate" type="date"></div>
+                        <div class="patient-form-field"><label>Gender</label><select id="ptGender"><option value="">Select Gender</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+                        <div class="patient-form-field"><label>Patient Name *</label><input id="ptPatientName" required placeholder="Enter patient name"></div>
+                        <div class="patient-form-field"><label>Age</label><input id="ptAge" placeholder="e.g. 33 Years"></div>
+                        <div class="patient-form-field"><label>Invoice No</label><input id="ptInvoiceNo" placeholder="Auto generated"></div>
+                        <div class="patient-form-field"><label>Invoice Date</label><input id="ptInvoiceDate" type="date"></div>
+                        <div class="patient-form-field"><label>Time</label><input id="ptTime" type="time" step="1"></div>
+                        <div class="patient-form-field wide">
+                            <label>Referrals Details</label>
+                            <input id="ptReferrals" placeholder="Select a doctor below or enter doctor name, degree and details">
+                            <div class="doctor-tools">
+                                <div class="patient-form-field"><label for="ptDoctorList">Saved Doctor List</label><select id="ptDoctorList" onchange="useSavedDoctor(this.value)"><option value="">Select Doctor</option></select></div>
+                                <div class="patient-form-field"><label for="newDoctorName">Add New Doctor</label><input id="newDoctorName" placeholder="Doctor name and degree"></div>
+                                <button type="button" class="act-btn save" onclick="addDoctorToList()">+ Add Doctor</button>
+                            </div>
+                            <div class="doctor-help">ডাক্তার তালিকায় যোগ করলে পরবর্তীতে যেকোনো রোগীর Referrals Details-এ নির্বাচন করতে পারবে।</div>
+                        </div>
+                    </div>
+                    <div class="patient-entry-actions">
+                        <button type="button" class="act-btn" style="background:#64748b;" onclick="resetPatientForm()">Clear Form</button>
+                        <button type="submit" class="act-btn save">Save Patient</button>
+                    </div>
+                </form>
+                <div class="patient-list-wrap">
+                    <strong style="font-size:14px;">Saved Patients</strong>
+                    <div id="patientListContainer"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SAVED REPORTS HISTORY MODAL -->
+    <div class="modal-backdrop no-print" id="savedModal">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div>
+                    <strong style="font-size:13.5px;">Saved USG Reports</strong>
+                    <div style="font-size:11px;color:#94a3b8;">Click "Load" to edit or reprint any saved patient report</div>
+                </div>
+                <button type="button" onclick="closeSavedModal()" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer;">×</button>
+            </div>
+            <div class="modal-body" id="savedListContainer"></div>
+            <div style="padding:10px 16px;background:#f8fafc;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;">
+                <button type="button" class="act-btn" style="background:#fee2e2;color:#b91c1c;border-color:#fca5a5;" onclick="clearSavedHistory()">Clear All</button>
+                <button type="button" class="act-btn" onclick="closeSavedModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST BANNER -->
+    <div class="toast no-print" id="toastBox">
+        <span class="toast-dot"></span>
+        <span id="toastText">Header Position: 18 mm</span>
+    </div>
+
+    <script>
+        /* =========================================================
+           ALL ULTRASONOGRAPHY TEMPLATES (FAST IN-MEMORY STORE)
+           ========================================================= */
+        const USG_TEMPLATES = [
+            {
+                code: "WA-M",
+                pill: "WA-M",
+                cat: "Abdomen & General",
+                name: "USG Whole Abdomen (Male)",
+                title: "ULTRASOUND WHOLE ABDOMEN",
+                rows: [
+                    { label: "LIVER:", text: "Normal in size, shape and parenchymal echotexture. IHBCS are not dilated. Portal vein is normal in caliber. No focal lesion is seen." },
+                    { label: "G. BLADDER:", text: "Normal in size, shape and echopattern. No calculus or mass lesion detected in the gall bladder. G.B. wall thickness is normal." },
+                    { label: "CBD:", text: "Normal in caliber. No calculus or mass lesion is seen." },
+                    { label: "PANCREAS:", text: "Normal in shape, size and echotexture." },
+                    { label: "SPLEEN:", text: "Normal in shape, size and echotexture. No focal lesion is seen." },
+                    { label: "KIDNEY:", text: "B/L kidneys show normal shape, size and echotexture. Cortico-medullary differentiation is maintained. No calculus or hydronephrosis is seen." },
+                    { label: "U. BLADDER:", text: "Lumen is echofree. Wall thickness is normal." },
+                    { label: "PROSTATE:", text: "Normal in shape, size and echotexture. No focal lesion is seen." }
+                ],
+                extra: "No evidence of retroperitoneal lymphadenopathy is seen.",
+                impression: "NORMAL ULTRASONOGRAPHIC FINDINGS OF THE WHOLE ABDOMEN."
+            },
+            {
+                code: "WA-F",
+                pill: "WA-F",
+                cat: "Abdomen & General",
+                name: "USG Whole Abdomen (Female)",
+                title: "ULTRASOUND WHOLE ABDOMEN",
+                rows: [
+                    { label: "LIVER:", text: "Normal in size, shape and parenchymal echotexture. IHBCS are not dilated. Portal vein is normal in caliber. No focal lesion is seen." },
+                    { label: "G. BLADDER:", text: "Normal in size, shape and echopattern. No calculus or mass lesion detected." },
+                    { label: "CBD:", text: "Normal in caliber. No calculus or mass lesion is seen." },
+                    { label: "PANCREAS:", text: "Normal in shape, size and echotexture." },
+                    { label: "SPLEEN:", text: "Normal in shape, size and echotexture. No focal lesion is seen." },
+                    { label: "KIDNEY:", text: "B/L kidneys show normal shape, size and echotexture. Cortico-medullary differentiation is maintained. No calculus or hydronephrosis is seen." },
+                    { label: "U. BLADDER:", text: "Well distended. Lumen is echofree. Wall thickness is normal." },
+                    { label: "UTERUS:", text: "Anteverted, normal in size (___ × ___ × ___ cm), shape and myometrial echotexture. Endometrial thickness is ___ mm. No focal SOL/fibroid is seen." },
+                    { label: "ADNEXAE:", text: "Both ovaries are normal in size and echotexture. No ovarian cyst or free fluid in POD is seen." }
+                ],
+                extra: "No evidence of retroperitoneal lymphadenopathy is seen.",
+                impression: "NORMAL ULTRASONOGRAPHIC FINDINGS OF THE WHOLE ABDOMEN."
+            },
+            {
+                code: "HBS",
+                pill: "HBS",
+                cat: "Abdomen & General",
+                name: "USG Hepatobiliary System (Upper Abdomen)",
+                title: "ULTRASOUND OF HEPATOBILIARY SYSTEM (HBS)",
+                rows: [
+                    { label: "LIVER:", text: "Normal in size (___ cm) and contour with homogeneous parenchymal echotexture. IHBCS are not dilated. No focal mass or cyst is seen." },
+                    { label: "PORTAL VEIN:", text: "Normal in caliber (___ mm)." },
+                    { label: "G. BLADDER:", text: "Well distended with normal wall thickness (___ mm). Lumen is echofree; no calculus or sludge is seen." },
+                    { label: "CBD:", text: "Normal in caliber (___ mm). No intraluminal calculus is seen." },
+                    { label: "PANCREAS:", text: "Normal in size, shape and homogeneous echotexture." },
+                    { label: "SPLEEN:", text: "Normal in size (___ cm) and uniform echotexture. No focal lesion is seen." }
+                ],
+                extra: "No free fluid is seen in Morrison's pouch.",
+                impression: "NORMAL ULTRASONOGRAPHIC STUDY OF THE HEPATOBILIARY SYSTEM."
+            },
+            {
+                code: "KUB",
+                pill: "KUB",
+                cat: "Urology & KUB",
+                name: "USG KUB Region (with PVRU)",
+                title: "ULTRASOUND OF KUB REGION (WITH PVRU)",
+                rows: [
+                    { label: "RIGHT KIDNEY:", text: "Normal in size (___ × ___ cm), shape and position. Cortico-medullary differentiation is maintained. No calculus or hydronephrosis is seen." },
+                    { label: "LEFT KIDNEY:", text: "Normal in size (___ × ___ cm), shape and position. Cortico-medullary differentiation is maintained. No calculus or hydronephrosis is seen." },
+                    { label: "URETERS:", text: "Bilateral ureters are not dilated." },
+                    { label: "U. BLADDER:", text: "Well distended with smooth wall thickness. Lumen is echofree; no calculus or mass is seen.\nPre-void Volume: ___ ml   |   Post-void Residual Urine (PVRU): ___ ml (Insignificant)." },
+                    { label: "PROSTATE:", text: "Normal in size (___ × ___ × ___ cm, Approx. Vol: ___ gm) and homogeneous echotexture." }
+                ],
+                extra: "",
+                impression: "NORMAL ULTRASONOGRAPHIC FINDINGS OF THE KUB REGION."
+            },
+            {
+                code: "LA-F",
+                pill: "LA-F",
+                cat: "Gynecology & Pelvis",
+                name: "USG Lower Abdomen / Pelvis (Female)",
+                title: "ULTRASOUND OF LOWER ABDOMEN (PELVIS)",
+                rows: [
+                    { label: "U. BLADDER:", text: "Adequately distended with regular wall thickness. Lumen is echofree." },
+                    { label: "UTERUS:", text: "Anteverted, normal in size (___ × ___ × ___ cm) and shape. Myometrial echotexture is homogeneous. Endometrial echo is central and measures ___ mm." },
+                    { label: "RIGHT OVARY:", text: "Normal in size (___ × ___ cm) and echotexture. No cyst or mass is seen." },
+                    { label: "LEFT OVARY:", text: "Normal in size (___ × ___ cm) and echotexture. No cyst or mass is seen." },
+                    { label: "POD:", text: "Pouch of Douglas is clear. No free fluid is seen." }
+                ],
+                extra: "",
+                impression: "NORMAL PELVIC ULTRASONOGRAM."
+            },
+            {
+                code: "LA-M",
+                pill: "LA-M",
+                cat: "Urology & KUB",
+                name: "USG Lower Abdomen (Male)",
+                title: "ULTRASOUND OF LOWER ABDOMEN",
+                rows: [
+                    { label: "U. BLADDER:", text: "Well distended with normal wall thickness. Lumen is echofree.\nPre-void Volume: ___ ml   |   Post-void Residual Urine (PVRU): ___ ml." },
+                    { label: "PROSTATE:", text: "Normal in size (___ × ___ × ___ cm, Approx. Vol: ___ gm) and homogeneous echotexture. Capsule is intact." },
+                    { label: "ILIAC FOSSAE:", text: "No abnormal mass, fluid collection or lymphadenopathy is seen in bilateral iliac fossae." }
+                ],
+                extra: "",
+                impression: "NORMAL ULTRASONOGRAPHIC FINDINGS OF THE LOWER ABDOMEN."
+            },
+            {
+                code: "PG",
+                pill: "PG",
+                cat: "Obstetrics & Pregnancy",
+                name: "USG Pregnancy Profile (2nd/3rd Trimester)",
+                title: "OBSTETRIC ULTRASOUND (PREGNANCY PROFILE)",
+                rows: [
+                    { label: "FETAL STATUS:", text: "Single live intrauterine fetus in Cephalic / Breech presentation." },
+                    { label: "CARDIAC & MOTION:", text: "Regular fetal cardiac pulsation noted (FHR: ___ bpm). Active fetal movements are seen." },
+                    { label: "FETAL BIOMETRY:", text: "BPD: ___ mm (___ wks ___ days)   |   HC: ___ mm (___ wks ___ days)\nAC : ___ mm (___ wks ___ days)   |   FL: ___ mm (___ wks ___ days)" },
+                    { label: "PLACENTA:", text: "Anterior / Posterior / Fundal, Grade ___, away from internal os (No placenta previa)." },
+                    { label: "AMNIOTIC FLUID:", text: "Adequate in volume. AFI: ___ cm." },
+                    { label: "EFW & AGE:", text: "Estimated Fetal Weight: ___ gm (± 15%). Average Gestational Age: ___ weeks ___ days." },
+                    { label: "E.D.D.:", text: "___ / ___ / 2027" }
+                ],
+                extra: "Three-vessel umbilical cord is seen. No gross congenital anomaly is detected.",
+                impression: "SINGLE LIVE INTRAUTERINE PREGNANCY OF ABOUT ___ WEEKS ___ DAYS GESTATION."
+            },
+            {
+                code: "EP",
+                pill: "EP",
+                cat: "Obstetrics & Pregnancy",
+                name: "USG Early Pregnancy (1st Trimester)",
+                title: "ULTRASOUND OF EARLY PREGNANCY",
+                rows: [
+                    { label: "UTERUS:", text: "Gravid and enlarged. A single well-defined intrauterine gestational sac is seen." },
+                    { label: "YOLK SAC:", text: "Normal yolk sac is visualized inside the gestational sac." },
+                    { label: "FETAL POLE:", text: "Single live fetal pole is seen inside the gestational sac." },
+                    { label: "CARDIAC ACTIVITY:", text: "Regular fetal cardiac pulsation is present (FHR: ___ bpm)." },
+                    { label: "BIOMETRY (CRL):", text: "Crown-Rump Length (CRL): ___ mm (corresponds to ___ weeks ___ days)." },
+                    { label: "ADNEXAE & POD:", text: "Both ovaries appear normal. No adnexal mass or free fluid in POD is seen." },
+                    { label: "E.D.D.:", text: "___ / ___ / 2027" }
+                ],
+                extra: "No subchorionic hemorrhage is seen.",
+                impression: "SINGLE LIVE INTRAUTERINE EARLY PREGNANCY OF ABOUT ___ WEEKS ___ DAYS GESTATION."
+            },
+            {
+                code: "BPP",
+                pill: "BPP",
+                cat: "Obstetrics & Pregnancy",
+                name: "Fetal Biophysical Profile (BPP)",
+                title: "FETAL BIOPHYSICAL PROFILE (BPP)",
+                rows: [
+                    { label: "FETUS:", text: "Single live intrauterine fetus in Cephalic presentation. FHR: ___ bpm." },
+                    { label: "BIOMETRY:", text: "BPD: ___ mm, HC: ___ mm, AC: ___ mm, FL: ___ mm. Gestational Age: ___ wks ___ days. EFW: ___ gm." },
+                    { label: "BPP SCORE (8/8):", text: "Fetal Breathing: 2/2  |  Body Movements: 2/2  |  Fetal Tone: 2/2  |  Amniotic Fluid (AFI ___ cm): 2/2." },
+                    { label: "PLACENTA:", text: "Anterior / Posterior, Grade ___, away from internal os." }
+                ],
+                extra: "",
+                impression: "SINGLE LIVE PREGNANCY OF ___ WEEKS ___ DAYS WITH NORMAL BPP SCORE (08/08)."
+            },
+            {
+                code: "TVS",
+                pill: "TVS",
+                cat: "Gynecology & Pelvis",
+                name: "Transvaginal Sonography (TVS)",
+                title: "TRANSVAGINAL SONOGRAPHY (TVS)",
+                rows: [
+                    { label: "UTERUS:", text: "Anteverted, normal in size (___ × ___ × ___ cm) and regular contour. Myometrial echotexture is homogeneous." },
+                    { label: "ENDOMETRIUM:", text: "Central, trilaminar, measures ___ mm in thickness." },
+                    { label: "RIGHT OVARY:", text: "Normal in size (___ × ___ cm). Largest follicle measures ___ × ___ mm." },
+                    { label: "LEFT OVARY:", text: "Normal in size (___ × ___ cm). Largest follicle measures ___ × ___ mm." },
+                    { label: "POD:", text: "No free fluid or adnexal mass is seen." }
+                ],
+                extra: "",
+                impression: "NORMAL TRANSVAGINAL SONOGRAPHIC FINDINGS."
+            },
+            {
+                code: "THY",
+                pill: "THY",
+                cat: "Small Parts & Special",
+                name: "USG Thyroid Gland & Neck",
+                title: "ULTRASOUND OF THYROID GLAND & NECK",
+                rows: [
+                    { label: "RIGHT LOBE:", text: "Normal in size (___ × ___ × ___ cm) and homogeneous echotexture. No nodule or cyst is seen." },
+                    { label: "LEFT LOBE:", text: "Normal in size (___ × ___ × ___ cm) and homogeneous echotexture. No focal lesion is seen." },
+                    { label: "ISTHMUS:", text: "Normal in thickness (___ mm) and echotexture." },
+                    { label: "NECK & NODES:", text: "No significant cervical lymphadenopathy is seen on either side." }
+                ],
+                extra: "",
+                impression: "NORMAL ULTRASONOGRAPHIC STUDY OF THE THYROID GLAND AND NECK."
+            },
+            {
+                code: "BR",
+                pill: "BR",
+                cat: "Small Parts & Special",
+                name: "USG Bilateral Breasts & Axillae",
+                title: "ULTRASOUND OF BOTH BREASTS & AXILLAE",
+                rows: [
+                    { label: "RIGHT BREAST:", text: "Skin and subcutaneous tissue are normal. Fibroglandular parenchyma shows normal echopattern. No mass, cyst or duct dilatation is seen." },
+                    { label: "LEFT BREAST:", text: "Skin and nipple-areolar complex are normal. Fibroglandular tissue is unremarkable. No focal lesion is seen." },
+                    { label: "AXILLAE:", text: "No enlarged axillary lymph nodes are seen bilaterally." }
+                ],
+                extra: "",
+                impression: "NORMAL ULTRASONOGRAPHIC FINDINGS OF BOTH BREASTS (BI-RADS 1)."
+            },
+            {
+                code: "SCR",
+                pill: "SCR",
+                cat: "Small Parts & Special",
+                name: "USG Scrotum & Testes",
+                title: "ULTRASOUND OF SCROTUM & TESTES",
+                rows: [
+                    { label: "RIGHT TESTIS:", text: "Normal in size (___ × ___ cm) and uniform echotexture. Normal vascularity on Doppler." },
+                    { label: "LEFT TESTIS:", text: "Normal in size (___ × ___ cm) and uniform echotexture. Normal vascularity on Doppler." },
+                    { label: "EPIDIDYMIS:", text: "Both epididymides are normal in size and echotexture." },
+                    { label: "SCROTAL SAC:", text: "No hydrocele or varicocele is seen." }
+                ],
+                extra: "",
+                impression: "NORMAL SCROTAL ULTRASONOGRAM."
+            },
+            {
+                code: "PED",
+                pill: "PED",
+                cat: "Small Parts & Special",
+                name: "USG Whole Abdomen (Pediatric / Child)",
+                title: "PEDIATRIC ULTRASOUND WHOLE ABDOMEN",
+                rows: [
+                    { label: "LIVER:", text: "Normal in size and homogeneous parenchymal echotexture for age. No focal lesion or IHBR dilatation." },
+                    { label: "G. BLADDER & CBD:", text: "Gall bladder is well distended with normal wall thickness. No calculus. CBD is normal." },
+                    { label: "PANCREAS & SPLEEN:", text: "Normal in size, shape and echotexture." },
+                    { label: "KIDNEYS & UB:", text: "Both kidneys show normal size, shape and CMD. No calculus or hydronephrosis. Urinary bladder is normal." },
+                    { label: "RIF & BOWEL:", text: "No inflamed appendix, intussusception, or significant mesenteric lymphadenopathy is seen." }
+                ],
+                extra: "",
+                impression: "NORMAL PEDIATRIC ULTRASONOGRAPHIC FINDINGS OF THE WHOLE ABDOMEN."
+            },
+            // --- ABNORMAL PRESETS ---
+            {
+                code: "FAT",
+                pill: "FAT",
+                abn: true,
+                cat: "Common Abnormal Presets",
+                name: "[Abnormal] Fatty Liver (Grade I/II)",
+                title: "ULTRASOUND WHOLE ABDOMEN",
+                rows: [
+                    { label: "LIVER:", text: "Enlarged in size measuring ___ cm with diffusely increased parenchymal echogenicity causing mild posterior beam attenuation. No focal lesion is seen." },
+                    { label: "G. BLADDER:", text: "Normal in size, shape and wall thickness. No calculus is seen." },
+                    { label: "CBD & PANCREAS:", text: "CBD is normal in caliber. Pancreas is normal in size and echotexture." },
+                    { label: "SPLEEN:", text: "Normal in shape, size and echotexture." },
+                    { label: "KIDNEY:", text: "B/L kidneys show normal shape, size and CMD. No calculus or hydronephrosis is seen." },
+                    { label: "U. BLADDER:", text: "Lumen is echofree. Wall thickness is normal." },
+                    { label: "PROSTATE:", text: "Normal in shape, size and echotexture." }
+                ],
+                extra: "No evidence of retroperitoneal lymphadenopathy is seen.",
+                impression: "HEPATOMEGALY WITH GRADE-I / GRADE-II FATTY INFILTRATION OF LIVER."
+            },
+            {
+                code: "GS",
+                pill: "GS",
+                abn: true,
+                cat: "Common Abnormal Presets",
+                name: "[Abnormal] Cholelithiasis (Gallstone)",
+                title: "ULTRASOUND OF HEPATOBILIARY SYSTEM",
+                rows: [
+                    { label: "LIVER:", text: "Normal in size and homogeneous echotexture. IHBCS are not dilated." },
+                    { label: "G. BLADDER:", text: "Well distended. Wall thickness is normal (___ mm). Single / Multiple mobile echogenic calculi (largest ___ mm) with posterior acoustic shadow are seen inside the lumen." },
+                    { label: "CBD:", text: "Normal in caliber (___ mm). No calculus is seen." },
+                    { label: "PANCREAS:", text: "Normal in size, shape and echotexture." },
+                    { label: "SPLEEN:", text: "Normal in size and echotexture." }
+                ],
+                extra: "",
+                impression: "CHOLELITHIASIS (GALL BLADDER CALCULUS)."
+            },
+            {
+                code: "RS",
+                pill: "RS",
+                abn: true,
+                cat: "Common Abnormal Presets",
+                name: "[Abnormal] Renal Stone & Hydronephrosis",
+                title: "ULTRASOUND OF KUB REGION",
+                rows: [
+                    { label: "RIGHT KIDNEY:", text: "Normal in size (___ × ___ cm). An echogenic calculus measuring ___ mm with posterior acoustic shadow is seen in the lower calyx with mild hydronephrosis." },
+                    { label: "LEFT KIDNEY:", text: "Normal in size (___ × ___ cm), shape and CMD. No calculus or hydronephrosis is seen." },
+                    { label: "U. BLADDER:", text: "Well distended with normal wall thickness. Lumen is echofree. PVRU: ___ ml." },
+                    { label: "PROSTATE:", text: "Normal in size and echotexture." }
+                ],
+                extra: "",
+                impression: "RIGHT RENAL CALCULUS WITH MILD RIGHT HYDRONEPHROSIS."
+            },
+            {
+                code: "BPH",
+                pill: "BPH",
+                abn: true,
+                cat: "Common Abnormal Presets",
+                name: "[Abnormal] Prostatomegaly (BPH)",
+                title: "ULTRASOUND OF KUB REGION (WITH PVRU)",
+                rows: [
+                    { label: "KIDNEYS:", text: "B/L kidneys show normal size, shape and CMD. No calculus or hydronephrosis is seen." },
+                    { label: "U. BLADDER:", text: "Well distended with mildly thickened wall (___ mm).\nPre-void Volume: ___ ml   |   Post-void Residual Urine (PVRU): ___ ml (Significant)." },
+                    { label: "PROSTATE:", text: "Enlarged in size measuring ___ × ___ × ___ cm (Approx. Weight: ___ gm) with homogeneous echotexture. Capsule is intact." }
+                ],
+                extra: "",
+                impression: "PROSTATOMEGALY (BPH) WITH SIGNIFICANT POST-VOID RESIDUAL URINE."
+            },
+            {
+                code: "PCOD",
+                pill: "PCOD",
+                abn: true,
+                cat: "Common Abnormal Presets",
+                name: "[Abnormal] Bilateral PCOD",
+                title: "ULTRASOUND OF LOWER ABDOMEN (PELVIS)",
+                rows: [
+                    { label: "U. BLADDER:", text: "Well distended with normal wall thickness." },
+                    { label: "UTERUS:", text: "Anteverted, normal in size (___ × ___ × ___ cm) and echotexture. Endometrial thickness is ___ mm." },
+                    { label: "RIGHT OVARY:", text: "Enlarged in size (___ × ___ cm, Vol: ___ cc) with increased central echogenic stroma and multiple small peripheral follicles (2-8 mm)." },
+                    { label: "LEFT OVARY:", text: "Enlarged in size (___ × ___ cm, Vol: ___ cc) showing multiple small peripheral subcapsular follicles and dense central stroma." },
+                    { label: "POD:", text: "No free fluid is seen in POD." }
+                ],
+                extra: "",
+                impression: "BILATERAL POLYCYSTIC OVARIAN MORPHOLOGY (PCOD)."
+            },
+            {
+                code: "FIB",
+                pill: "FIB",
+                abn: true,
+                cat: "Common Abnormal Presets",
+                name: "[Abnormal] Uterine Fibroid (Leiomyoma)",
+                title: "ULTRASOUND OF LOWER ABDOMEN (PELVIS)",
+                rows: [
+                    { label: "U. BLADDER:", text: "Well distended with regular wall thickness. Lumen is echofree." },
+                    { label: "UTERUS:", text: "Anteverted, bulky in size (___ × ___ × ___ cm). A well-defined hypoechoic intramural / subserosal fibroid measuring ___ × ___ cm is seen in the anterior / fundal myometrium. Endometrial thickness is ___ mm." },
+                    { label: "OVARIES:", text: "Both ovaries appear normal in size and echotexture." },
+                    { label: "POD:", text: "No free fluid is seen in Pouch of Douglas." }
+                ],
+                extra: "",
+                impression: "UTERINE LEIOMYOMA (FIBROID)."
+            },
+            {
+                code: "APP",
+                pill: "APP",
+                abn: true,
+                cat: "Common Abnormal Presets",
+                name: "[Abnormal] Acute Appendicitis",
+                title: "ULTRASOUND OF WHOLE ABDOMEN & RIF",
+                rows: [
+                    { label: "LIVER & GB:", text: "Liver and gall bladder are normal in size and echotexture. No calculus seen." },
+                    { label: "PANCREAS & SPLEEN:", text: "Normal in size and echotexture." },
+                    { label: "KIDNEYS & UB:", text: "Both kidneys and urinary bladder appear normal." },
+                    { label: "RIGHT ILIAC FOSSA:", text: "A blind-ending, non-compressible, aperistaltic tubular structure measuring ___ mm in outer diameter is seen in RIF with surrounding echogenic inflamed mesenteric fat and minimal free fluid." }
+                ],
+                extra: "Probe tenderness is positive over McBurney's point.",
+                impression: "SONOGRAPHIC FEATURES SUGGESTIVE OF ACUTE APPENDICITIS."
+            }
+        ];
+
+        /* =========================================================
+           STATE & INITIALIZATION
+           ========================================================= */
+        let currentCode = "WA-M";
+        let currentFontPt = 10.5;
+        let filteredList = [...USG_TEMPLATES];
+        let formatPainterStyle = null;
+        let savedRange = null;
+
+        // Page Layout State
+        let activeRibbonTab = 'home';
+        let isRibbonHidden = false;
+        let pageMarginTB = 13;
+        let pageMarginLR = 15;
+        let pageOrientation = 'portrait';
+        let pageSizeName = 'A4';
+
+        // Pad Mode, Header Offset & Signature State
+        let padMode = 'lab'; // 'lab' or 'clean'
+        let headerOffsetMm = 0;
+        let signatureVisible = true;
+        let signatureOffsetMm = 0;
+
+        const searchInput = document.getElementById('searchInput');
+        const dropdown = document.getElementById('templateDropdown');
+        const findingsList = document.getElementById('findingsList');
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadClinicHeader();
+            renderPills();
+            renderDropdown(USG_TEMPLATES);
+            loadTemplate('WA-M', false);
+            updateSavedBadge();
+            displayPatientInfo(getActivePatient());
+            renderDoctorList();
+        });
+
+        /* =========================================================
+           RIBBON TABS (HOME / PAGE LAYOUT) & HIDE / UNHIDE TOGGLE
+           ========================================================= */
+        function switchRibbonTab(tab) {
+            activeRibbonTab = tab;
+            document.getElementById('tabHomeBtn').classList.toggle('active', tab === 'home');
+            document.getElementById('tabLayoutBtn').classList.toggle('active', tab === 'layout');
+
+            if (isRibbonHidden) {
+                toggleRibbonCollapse(false);
+            } else {
+                document.getElementById('homeRibbonPanel').classList.toggle('hidden-panel', tab !== 'home');
+                document.getElementById('layoutRibbonPanel').classList.toggle('hidden-panel', tab !== 'layout');
+            }
+        }
+
+        function toggleRibbonCollapse(forceHide = null) {
+            isRibbonHidden = forceHide !== null ? forceHide : !isRibbonHidden;
+            const homePanel = document.getElementById('homeRibbonPanel');
+            const layoutPanel = document.getElementById('layoutRibbonPanel');
+            const icon = document.getElementById('ribbonHideIcon');
+            const text = document.getElementById('ribbonHideText');
+
+            if (isRibbonHidden) {
+                homePanel.classList.add('hidden-panel');
+                layoutPanel.classList.add('hidden-panel');
+                icon.innerText = '▼';
+                text.innerText = 'Show Ribbon';
+            } else {
+                homePanel.classList.toggle('hidden-panel', activeRibbonTab !== 'home');
+                layoutPanel.classList.toggle('hidden-panel', activeRibbonTab !== 'layout');
+                icon.innerText = '▲';
+                text.innerText = 'Hide Ribbon';
+            }
+        }
+
+        /* =========================================================
+           PAGE LAYOUT ENGINE (MARGINS, ORIENTATION, SIZE, COLUMNS,
+           BREAKS, LINE NUMBERS, HYPHENATION, INDENT & SPACING)
+           ========================================================= */
+        function applyPageDimensions() {
+            const sheet = document.getElementById('a4Sheet');
+            const sizes = {
+                A4: { w: 210, h: 297 },
+                Letter: { w: 216, h: 279 },
+                Legal: { w: 216, h: 356 }
+            };
+            const dim = sizes[pageSizeName] || sizes.A4;
+            const widthMm = pageOrientation === 'portrait' ? dim.w : dim.h;
+            const heightMm = pageOrientation === 'portrait' ? dim.h : dim.w;
+
+            sheet.style.width = widthMm + 'mm';
+            sheet.style.minHeight = heightMm + 'mm';
+            sheet.style.padding = `${pageMarginTB}mm ${pageMarginLR}mm`;
+
+            document.getElementById('dynamicPagePrintStyle').innerHTML = `
+                @page {
+                    size: ${pageSizeName} ${pageOrientation};
+                    margin: ${Math.max(4, pageMarginTB - 2)}mm ${Math.max(4, pageMarginLR - 2)}mm;
+                }
+            `;
+        }
+
+        function setPageMargins(tb, lr, activeId) {
+            pageMarginTB = tb;
+            pageMarginLR = lr;
+            document.getElementById('customMgTB').value = tb;
+            document.getElementById('customMgLR').value = lr;
+            ['mg-normal', 'mg-narrow', 'mg-moderate', 'mg-wide'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.toggle('selected', id === activeId);
+            });
+            applyPageDimensions();
+            document.querySelectorAll('.rb-popover').forEach(p => p.classList.remove('open'));
+            showToast(`Margins updated (${tb}mm × ${lr}mm)`);
+        }
+
+        function applyCustomMargins() {
+            const tb = parseFloat(document.getElementById('customMgTB').value) || 13;
+            const lr = parseFloat(document.getElementById('customMgLR').value) || 15;
+            setPageMargins(tb, lr, '');
+        }
+
+        function setPageOrientation(orient) {
+            pageOrientation = orient;
+            document.getElementById('or-portrait').classList.toggle('selected', orient === 'portrait');
+            document.getElementById('or-landscape').classList.toggle('selected', orient === 'landscape');
+            applyPageDimensions();
+            document.querySelectorAll('.rb-popover').forEach(p => p.classList.remove('open'));
+            showToast(`Orientation: ${orient.toUpperCase()}`);
+        }
+
+        function setPageSize(sizeName) {
+            pageSizeName = sizeName;
+            ['sz-A4', 'sz-Letter', 'sz-Legal'].forEach(id => {
+                document.getElementById(id).classList.toggle('selected', id === 'sz-' + sizeName);
+            });
+            applyPageDimensions();
+            document.querySelectorAll('.rb-popover').forEach(p => p.classList.remove('open'));
+            showToast(`Paper Size: ${sizeName}`);
+        }
+
+        function setPageColumns(cols) {
+            findingsList.classList.toggle('two-columns', cols === 2);
+            document.getElementById('col-1').classList.toggle('selected', cols === 1);
+            document.getElementById('col-2').classList.toggle('selected', cols === 2);
+            document.querySelectorAll('.rb-popover').forEach(p => p.classList.remove('open'));
+            showToast(`Columns set to ${cols}`);
+        }
+
+        function insertPageBreak() {
+            document.querySelectorAll('.rb-popover').forEach(p => p.classList.remove('open'));
+            const br = document.createElement('div');
+            br.className = 'page-break-marker';
+            br.innerHTML = '<span>--- Page Break ---</span>';
+            findingsList.appendChild(br);
+            showToast("Page break inserted");
+        }
+
+        function clearPageBreaks() {
+            document.querySelectorAll('.rb-popover').forEach(p => p.classList.remove('open'));
+            document.querySelectorAll('.page-break-marker').forEach(el => el.remove());
+            showToast("All page breaks cleared");
+        }
+
+        function setLineNumbers(enabled) {
+            findingsList.classList.toggle('show-line-nums', enabled);
+            document.getElementById('ln-none').classList.toggle('selected', !enabled);
+            document.getElementById('ln-cont').classList.toggle('selected', enabled);
+            document.querySelectorAll('.rb-popover').forEach(p => p.classList.remove('open'));
+            showToast(enabled ? "Line numbers enabled" : "Line numbers hidden");
+        }
+
+        function setHyphenation(enabled) {
+            document.getElementById('a4Sheet').classList.toggle('hyphen-auto', enabled);
+            document.getElementById('hy-none').classList.toggle('selected', !enabled);
+            document.getElementById('hy-auto').classList.toggle('selected', enabled);
+            document.querySelectorAll('.rb-popover').forEach(p => p.classList.remove('open'));
+            showToast(enabled ? "Automatic hyphenation ON" : "Hyphenation OFF");
+        }
+
+        function updateFindingsIndent() {
+            const left = parseFloat(document.getElementById('indentLeftInput').value) || 0;
+            const right = parseFloat(document.getElementById('indentRightInput').value) || 0;
+            findingsList.style.paddingLeft = left + 'mm';
+            findingsList.style.paddingRight = right + 'mm';
+        }
+
+        function updateRowSpacing() {
+            const before = parseFloat(document.getElementById('spaceBeforeInput').value) || 0;
+            const after = parseFloat(document.getElementById('spaceAfterInput').value) || 0;
+            document.querySelectorAll('#findingsList .finding-row').forEach(row => {
+                row.style.marginTop = before + 'pt';
+                row.style.marginBottom = after + 'pt';
+            });
+        }
+
+        /* =========================================================
+           INSTANT SINGLE-PAGE TEMPLATE SWITCHING (< 5ms)
+           ========================================================= */
+        function renderPills() {
+            const strip = document.getElementById('pillsStrip');
+            strip.innerHTML = USG_TEMPLATES.map(t =>
+                `<button type="button" class="pill-btn ${t.abn ? 'abn' : ''}" data-code="${t.code}" onclick="loadTemplate('${t.code}')">${t.pill}</button>`
+            ).join('');
+        }
+
+        function renderDropdown(list) {
+            if (!list.length) {
+                dropdown.innerHTML = `<div style="padding:12px;text-align:center;font-size:12px;color:#64748b;">No matching USG template. Try WA-M, KUB, PG, EP, HBS...</div>`;
+                return;
+            }
+            const groups = {};
+            list.forEach(t => {
+                if (!groups[t.cat]) groups[t.cat] = [];
+                groups[t.cat].push(t);
+            });
+            let html = '';
+            for (const [cat, items] of Object.entries(groups)) {
+                html += `<div class="dd-cat">${cat}</div>`;
+                items.forEach(t => {
+                    const isTop = searchInput.value.trim() !== '' && list[0].code === t.code;
+                    html += `
+                        <button type="button" class="dd-item ${isTop ? 'highlight' : ''}" onclick="loadTemplate('${t.code}')">
+                            <span><span class="dd-code">${t.code}</span> &nbsp;<b>${t.name}</b></span>
+                            ${isTop ? '<span style="font-size:10px;color:#059669;font-weight:700;">Enter ↵</span>' : ''}
+                        </button>`;
+                });
+            }
+            dropdown.innerHTML = html;
+        }
+
+        function loadTemplate(code, notify = true) {
+            const tpl = USG_TEMPLATES.find(t => t.code === code);
+            if (!tpl) return;
+
+            currentCode = tpl.code;
+            document.getElementById('reportTitle').innerText = tpl.title;
+            document.getElementById('reportImpression').innerText = tpl.impression;
+
+            // Fast single-pass DOM fragment insertion
+            const frag = document.createDocumentFragment();
+            tpl.rows.forEach(r => {
+                frag.appendChild(createRowElement(r.label, r.text.replace(/\n/g, '<br>')));
+            });
+            findingsList.innerHTML = '';
+            findingsList.appendChild(frag);
+            updateRowSpacing();
+
+            const extraWrap = document.getElementById('extraNoteWrap');
+            const extraEl = document.getElementById('extraNote');
+            if (tpl.extra && tpl.extra.trim() !== '') {
+                extraWrap.style.display = 'block';
+                extraEl.innerText = tpl.extra;
+            } else {
+                extraWrap.style.display = 'none';
+                extraEl.innerText = '';
+            }
+
+            // Keep the selected patient's information visible on every report template.
+            displayPatientInfo(getActivePatient());
+
+            // Highlight active pill
+            document.querySelectorAll('.pill-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.code === code);
+            });
+
+            dropdown.classList.remove('open');
+            if (notify) showToast(`Loaded [${tpl.code}] ${tpl.name}`);
+        }
+
+        function resetCurrentTemplate() {
+            loadTemplate(currentCode, true);
+        }
+
+        function createRowElement(label, htmlText) {
+            const row = document.createElement('div');
+            row.className = 'finding-row';
+            row.innerHTML = `
+                <div class="organ-col" contenteditable="true">${label}</div>
+                <div class="desc-col" contenteditable="true" data-nav="true">${htmlText}</div>
+                <button type="button" class="row-del-btn no-print" onclick="this.parentElement.remove()" title="Delete Row">&times;</button>
+            `;
+            return row;
+        }
+
+        function addOrganRow() {
+            findingsList.appendChild(createRowElement("ORGAN:", "Normal in shape, size and echotexture."));
+            updateRowSpacing();
+            showToast("Added new finding row");
+        }
+
+        /* =========================================================
+           SEARCH & KEYBOARD NAVIGATION
+           ========================================================= */
+        searchInput.addEventListener('input', () => {
+            const q = searchInput.value.trim().toLowerCase();
+            dropdown.classList.add('open');
+            if (!q) {
+                filteredList = [...USG_TEMPLATES];
+            } else {
+                const starts = USG_TEMPLATES.filter(t => t.code.toLowerCase().startsWith(q));
+                const rest = USG_TEMPLATES.filter(t =>
+                    !t.code.toLowerCase().startsWith(q) &&
+                    (t.code.toLowerCase().includes(q) || t.name.toLowerCase().includes(q))
+                );
+                filteredList = [...starts, ...rest];
+            }
+            renderDropdown(filteredList);
+        });
+
+        searchInput.addEventListener('focus', () => dropdown.classList.add('open'));
+
+        searchInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                if (filteredList.length > 0) {
+                    loadTemplate(filteredList[0].code);
+                    searchInput.value = '';
+                    filteredList = [...USG_TEMPLATES];
+                    renderDropdown(filteredList);
+                }
+            } else if (e.key === 'Escape') {
+                dropdown.classList.remove('open');
+            }
+        });
+
+        document.getElementById('allListBtn').addEventListener('click', () => {
+            dropdown.classList.toggle('open');
+            if (dropdown.classList.contains('open')) searchInput.focus();
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!document.getElementById('searchContainer').contains(e.target)) {
+                dropdown.classList.remove('open');
+            }
+            if (!e.target.closest('.rb-dropdown-wrap')) {
+                document.querySelectorAll('.rb-popover').forEach(p => p.classList.remove('open'));
+            }
+        });
+
+        // Enter key jumps to next field; Shift+Enter adds line break; Ctrl+S saves
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+                e.preventDefault();
+                saveReport();
+                return;
+            }
+            if (e.key === 'Enter' && !e.shiftKey && e.target.getAttribute('data-nav') === 'true') {
+                e.preventDefault();
+                const fields = Array.from(document.querySelectorAll('[data-nav="true"]'));
+                const idx = fields.indexOf(e.target);
+                if (idx > -1 && idx + 1 < fields.length) {
+                    fields[idx + 1].focus();
+                }
+            }
+        });
+
+        /* =========================================================
+           LAB PAD VS CLEAN PAD, HEADER UP/DOWN & SIGNATURE CONTROLS
+           ========================================================= */
+        function setPadMode(mode, silent = false) {
+            padMode = mode;
+            const zone = document.getElementById('clinicHeaderZone');
+            const btnLab = document.getElementById('btnLabPad');
+            const btnClean = document.getElementById('btnCleanPad');
+
+            if (mode === 'clean') {
+                zone.classList.add('clean-pad-mode');
+                btnClean.classList.add('active');
+                btnLab.classList.remove('active');
+                if (!silent) showToast("Clean Pad Mode: Blank header space preserved for pre-printed pad");
+            } else {
+                zone.classList.remove('clean-pad-mode');
+                btnLab.classList.add('active');
+                btnClean.classList.remove('active');
+                if (!silent) showToast("Lab Report Pad Mode: Full clinic header visible");
+            }
+            saveLayoutPrefs();
+        }
+
+        function setHeaderOffset(val, silent = false) {
+            headerOffsetMm = Math.max(-10, Math.min(90, parseFloat(val) || 0));
+            document.getElementById('headerOffsetInput').value = headerOffsetMm;
+            const zone = document.getElementById('clinicHeaderZone');
+            zone.style.paddingTop = Math.max(0, headerOffsetMm) + 'mm';
+            zone.style.marginTop = (headerOffsetMm < 0 ? headerOffsetMm : 0) + 'mm';
+            saveLayoutPrefs();
+            if (!silent) showToast(`Header Position: ${headerOffsetMm} mm`);
+        }
+
+        function nudgeHeaderOffset(delta) {
+            setHeaderOffset(headerOffsetMm + delta);
+        }
+
+        function toggleSignatureVisibility(forceState = null, silent = false) {
+            signatureVisible = forceState !== null ? forceState : !signatureVisible;
+            const sigBox = document.getElementById('sigBox');
+            const topBtn = document.getElementById('topSigToggleBtn');
+            const rbText = document.getElementById('ribbonSigText');
+
+            sigBox.classList.toggle('sig-hidden', !signatureVisible);
+            topBtn.innerText = signatureVisible ? 'Sig: ON' : 'Sig: HIDDEN';
+            topBtn.style.borderColor = signatureVisible ? '#10b981' : '#f59e0b';
+            rbText.innerText = signatureVisible ? 'Hide Sig' : 'Show Sig';
+
+            saveLayoutPrefs();
+            if (!silent) showToast(signatureVisible ? "Signature Block Visible (Editable)" : "Signature Block Hidden");
+        }
+
+        function setSignatureOffset(val, silent = false) {
+            signatureOffsetMm = Math.max(-60, Math.min(60, parseFloat(val) || 0));
+            document.getElementById('sigOffsetInput').value = signatureOffsetMm;
+            document.getElementById('sigFlexRow').style.transform = `translateY(${signatureOffsetMm}mm)`;
+            saveLayoutPrefs();
+            if (!silent) showToast(`Signature Position: ${signatureOffsetMm} mm`);
+        }
+
+        function nudgeSignatureOffset(delta) {
+            setSignatureOffset(signatureOffsetMm + delta);
+        }
+
+        /* =========================================================
+           MS WORD RIBBON FORMATTING ENGINE (SELECTION-SAFE)
+           ========================================================= */
+        function saveSelection() {
+            const sel = window.getSelection();
+            if (sel && sel.rangeCount > 0) {
+                const range = sel.getRangeAt(0);
+                if (document.getElementById('a4Sheet').contains(range.commonAncestorContainer)) {
+                    savedRange = range.cloneRange();
+                }
+            }
+        }
+
+        function restoreSelection() {
+            if (savedRange) {
+                const sel = window.getSelection();
+                sel.removeAllRanges();
+                sel.addRange(savedRange);
+            }
+        }
+
+        // Track active formatting state & selection inside A4 sheet
+        document.getElementById('a4Sheet').addEventListener('keyup', () => { saveSelection(); updateRibbonStates(); });
+        document.getElementById('a4Sheet').addEventListener('mouseup', () => {
+            saveSelection();
+            updateRibbonStates();
+            applyFormatPainterIfActive();
+        });
+
+        function updateRibbonStates() {
+            try {
+                document.getElementById('btnBold').classList.toggle('active', document.queryCommandState('bold'));
+                document.getElementById('btnItalic').classList.toggle('active', document.queryCommandState('italic'));
+                document.getElementById('btnUnderline').classList.toggle('active', document.queryCommandState('underline'));
+                document.getElementById('btnStrike').classList.toggle('active', document.queryCommandState('strikeThrough'));
+                document.getElementById('btnSub').classList.toggle('active', document.queryCommandState('subscript'));
+                document.getElementById('btnSup').classList.toggle('active', document.queryCommandState('superscript'));
+            } catch (_) {}
+        }
+
+        function execWordCmd(cmd, val = null) {
+            restoreSelection();
+            document.execCommand(cmd, false, val);
+            saveSelection();
+            updateRibbonStates();
+        }
+
+        async function execPaste() {
+            restoreSelection();
+            try {
+                const text = await navigator.clipboard.readText();
+                document.execCommand('insertText', false, text);
+            } catch {
+                document.execCommand('paste');
+            }
+        }
+
+        function applyFontFamily(font) {
+            restoreSelection();
+            const sel = window.getSelection();
+            if (sel && !sel.isCollapsed) {
+                document.execCommand('fontName', false, font);
+            } else {
+                document.getElementById('a4Sheet').style.fontFamily = font;
+            }
+        }
+
+        function applyFontSizePt(pt) {
+            currentFontPt = parseFloat(pt);
+            restoreSelection();
+            const sel = window.getSelection();
+            if (sel && !sel.isCollapsed) {
+                document.execCommand('fontSize', false, '4');
+                const container = sel.anchorNode.parentElement.closest('[contenteditable="true"]') || document.getElementById('a4Sheet');
+                container.querySelectorAll('font[size="4"]').forEach(el => {
+                    el.removeAttribute('size');
+                    el.style.fontSize = currentFontPt + 'pt';
+                });
+            } else {
+                document.getElementById('a4Sheet').style.fontSize = currentFontPt + 'pt';
+            }
+        }
+
+        function stepFontSize(delta) {
+            currentFontPt = Math.min(28, Math.max(8, currentFontPt + delta));
+            document.getElementById('fontSizeSelect').value = String(Math.round(currentFontPt));
+            applyFontSizePt(currentFontPt);
+        }
+
+        function applyHighlightColor(color) {
+            restoreSelection();
+            if (!document.execCommand('hiliteColor', false, color)) {
+                document.execCommand('backColor', false, color);
+            }
+        }
+
+        function applyFontColor(color) {
+            restoreSelection();
+            document.execCommand('foreColor', false, color);
+        }
+
+        function togglePopover(id) {
+            const el = document.getElementById(id);
+            const wasOpen = el.classList.contains('open');
+            document.querySelectorAll('.rb-popover').forEach(p => p.classList.remove('open'));
+            if (!wasOpen) el.classList.add('open');
+        }
+
+        function changeTextCase(mode) {
+            document.querySelectorAll('.rb-popover').forEach(p => p.classList.remove('open'));
+            restoreSelection();
+            const sel = window.getSelection();
+            if (!sel || sel.isCollapsed) {
+                showToast("Select text first to change case");
+                return;
+            }
+            const txt = sel.toString();
+            let converted = txt;
+            if (mode === 'upper') converted = txt.toUpperCase();
+            else if (mode === 'lower') converted = txt.toLowerCase();
+            else if (mode === 'capitalize') converted = txt.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+            else if (mode === 'sentence') converted = txt.toLowerCase().replace(/(^\s*\w|[.!?]\s+\w)/g, c => c.toUpperCase());
+
+            document.execCommand('insertText', false, converted);
+        }
+
+        function setReportLineSpacing(val) {
+            document.querySelectorAll('.rb-popover').forEach(p => p.classList.remove('open'));
+            document.getElementById('a4Sheet').style.lineHeight = val;
+            showToast(`Line spacing set to ${val}`);
+        }
+
+        function applyBlockShading(color) {
+            restoreSelection();
+            const sel = window.getSelection();
+            if (sel && sel.anchorNode) {
+                const block = sel.anchorNode.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode;
+                const target = block.closest('.impression-row, .finding-row, [contenteditable="true"]');
+                if (target) target.style.backgroundColor = color;
+            }
+        }
+
+        function toggleImpressionBox() {
+            const box = document.getElementById('impressionBox');
+            if (box.style.border) {
+                box.style.border = '';
+                box.style.padding = '';
+            } else {
+                box.style.border = '1.5px solid #000';
+                box.style.padding = '8px 10px';
+            }
+        }
+
+        // Format Painter (Copy inline style and apply to next clicked/selected text)
+        function toggleFormatPainter() {
+            const btn = document.getElementById('formatPainterBtn');
+            if (formatPainterStyle) {
+                formatPainterStyle = null;
+                btn.classList.remove('active');
+                showToast("Format Painter turned off");
+                return;
+            }
+            const sel = window.getSelection();
+            if (!sel || !sel.anchorNode) {
+                showToast("Click or select formatted text first");
+                return;
+            }
+            const el = sel.anchorNode.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode;
+            const cs = window.getComputedStyle(el);
+            formatPainterStyle = {
+                fontWeight: cs.fontWeight,
+                fontStyle: cs.fontStyle,
+                textDecoration: cs.textDecorationLine,
+                color: cs.color,
+                backgroundColor: cs.backgroundColor,
+                fontFamily: cs.fontFamily
+            };
+            btn.classList.add('active');
+            showToast("Format copied! Now select target text to apply");
+        }
+
+        function applyFormatPainterIfActive() {
+            if (!formatPainterStyle) return;
+            const sel = window.getSelection();
+            if (sel && !sel.isCollapsed) {
+                const span = document.createElement('span');
+                Object.assign(span.style, formatPainterStyle);
+                const range = sel.getRangeAt(0);
+                span.appendChild(range.extractContents());
+                range.insertNode(span);
+                formatPainterStyle = null;
+                document.getElementById('formatPainterBtn').classList.remove('active');
+                showToast("Formatting applied!");
+            }
+        }
+
+        /* =========================================================
+           LOCAL STORAGE SAVE / LOAD / CLINIC HEADER PERSISTENCE
+           ========================================================= */
+        const HEADER_KEY = 'ultra_clinic_header_v2';
+        const LAYOUT_PREFS_KEY = 'ultra_layout_prefs_v1';
+        const REPORTS_KEY = 'ultra_saved_reports_v2';
+        const PATIENTS_KEY = 'ultra_patient_records_v1';
+        const ACTIVE_PATIENT_KEY = 'ultra_active_patient_v1';
+
+        function saveLayoutPrefs() {
+            localStorage.setItem(LAYOUT_PREFS_KEY, JSON.stringify({
+                padMode,
+                headerOffsetMm,
+                signatureVisible,
+                signatureOffsetMm
+            }));
+        }
+
+        function saveClinicHeader() {
+            const data = {
+                clinicName: document.getElementById('clinicName').innerHTML,
+                clinicAddr: document.getElementById('clinicAddr').innerHTML,
+                docName: document.getElementById('docName').innerHTML,
+                docDegree: document.getElementById('docDegree').innerHTML,
+                docReg: document.getElementById('docReg').innerHTML
+            };
+            localStorage.setItem(HEADER_KEY, JSON.stringify(data));
+        }
+
+        function loadClinicHeader() {
+            try {
+                const data = JSON.parse(localStorage.getItem(HEADER_KEY));
+                if (data) {
+                    if (data.clinicName) document.getElementById('clinicName').innerHTML = data.clinicName;
+                    if (data.clinicAddr) document.getElementById('clinicAddr').innerHTML = data.clinicAddr;
+                    if (data.docName) document.getElementById('docName').innerHTML = data.docName;
+                    if (data.docDegree) document.getElementById('docDegree').innerHTML = data.docDegree;
+                    if (data.docReg) document.getElementById('docReg').innerHTML = data.docReg;
+                }
+                const prefs = JSON.parse(localStorage.getItem(LAYOUT_PREFS_KEY));
+                if (prefs) {
+                    if (prefs.padMode) setPadMode(prefs.padMode, true);
+                    if (typeof prefs.headerOffsetMm === 'number') setHeaderOffset(prefs.headerOffsetMm, true);
+                    if (typeof prefs.signatureVisible === 'boolean') toggleSignatureVisibility(prefs.signatureVisible, true);
+                    if (typeof prefs.signatureOffsetMm === 'number') setSignatureOffset(prefs.signatureOffsetMm, true);
+                }
+            } catch (_) {}
+        }
+
+
+        const DOCTOR_LIST_KEY = 'usg_saved_doctor_list_v1';
+        function getDoctorList() {
+            try { const list = JSON.parse(localStorage.getItem(DOCTOR_LIST_KEY)); return Array.isArray(list) ? list : []; }
+            catch (_) { return []; }
+        }
+        function renderDoctorList() {
+            const select = document.getElementById('ptDoctorList');
+            if (!select) return;
+            const selected = select.value;
+            const doctors = getDoctorList();
+            select.innerHTML = '<option value="">Select Doctor</option>' + doctors.map((doctor, i) => `<option value="${i}">${escapePatientText(doctor)}</option>`).join('');
+            if (selected !== '') select.value = selected;
+        }
+        function addDoctorToList() {
+            const input = document.getElementById('newDoctorName');
+            const name = input.value.trim();
+            if (!name) { showToast('Enter doctor name and degree first'); input.focus(); return; }
+            const doctors = getDoctorList();
+            if (doctors.some(d => d.toLowerCase() === name.toLowerCase())) { showToast('This doctor is already in the list'); return; }
+            doctors.push(name);
+            localStorage.setItem(DOCTOR_LIST_KEY, JSON.stringify(doctors));
+            input.value = '';
+            renderDoctorList();
+            document.getElementById('ptDoctorList').value = String(doctors.length - 1);
+            useSavedDoctor(String(doctors.length - 1));
+            showToast('Doctor added to list');
+        }
+        function useSavedDoctor(index) {
+            if (index === '') return;
+            const doctor = getDoctorList()[Number(index)];
+            if (doctor) document.getElementById('ptReferrals').value = doctor;
+        }
+
+        function getPatients() {
+            try { return JSON.parse(localStorage.getItem(PATIENTS_KEY)) || []; }
+            catch (_) { return []; }
+        }
+        function getActivePatient() {
+            const id = localStorage.getItem(ACTIVE_PATIENT_KEY);
+            return getPatients().find(p => String(p.id) === String(id)) || null;
+        }
+        function formatPatientDate(value) {
+            if (!value) return '';
+            const d = new Date(value + 'T00:00:00');
+            if (isNaN(d)) return value;
+            const day = String(d.getDate()).padStart(2, '0');
+            const month = d.toLocaleDateString('en-US', { month: 'short' });
+            const year = d.getFullYear();
+            return `${day}-${month}-${year}`;
+        }
+        function displayPatientInfo(patient) {
+            const box = document.getElementById('patientInfoBox');
+            if (!box) return;
+            // Always keep the information panel on the report pad; show dashes until a patient is selected.
+            box.style.display = 'grid';
+            const values = patient ? {
+                reportNo: patient.reportNo, date: formatPatientDate(patient.date),
+                gender: patient.gender, patientName: patient.patientName, age: patient.age,
+                invoiceNo: patient.invoiceNo, invoiceDate: formatPatientDate(patient.invoiceDate),
+                time: patient.time ? new Date('1970-01-01T' + (patient.time.length === 5 ? patient.time + ':00' : patient.time)).toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit'}) : '',
+                referrals: patient.referrals
+            } : {};
+            box.querySelectorAll('[data-patient-field]').forEach(el => {
+                const value = values[el.dataset.patientField];
+                el.textContent = value ? String(value) : '—';
+            });
+        }
+        function openPatientEntry() {
+            document.getElementById('patientEntryModal').classList.add('open');
+            renderPatientList();
+            renderDoctorList();
+            if (!document.getElementById('ptDate').value) resetPatientForm();
+        }
+        function closePatientEntry() {
+            document.getElementById('patientEntryModal').classList.remove('open');
+        }
+        function resetPatientForm() {
+            const now = new Date();
+            const today = now.toISOString().slice(0,10);
+            document.getElementById('patientEntryForm').reset();
+            document.getElementById('ptDate').value = today;
+            document.getElementById('ptInvoiceDate').value = today;
+            document.getElementById('ptTime').value = now.toTimeString().slice(0,8);
+            const doctorSelect = document.getElementById('ptDoctorList');
+            if (doctorSelect) doctorSelect.value = '';
+        }
+        function savePatientEntry(event) {
+            event.preventDefault();
+            const name = document.getElementById('ptPatientName').value.trim();
+            if (!name) { showToast('Please enter patient name'); return; }
+            const now = new Date();
+            const patient = {
+                id: Date.now(),
+                reportNo: document.getElementById('ptReportNo').value.trim() || String(Date.now()).slice(-9),
+                date: document.getElementById('ptDate').value,
+                gender: document.getElementById('ptGender').value,
+                patientName: name,
+                age: document.getElementById('ptAge').value.trim(),
+                invoiceNo: document.getElementById('ptInvoiceNo').value.trim() || String(Date.now()).slice(-8),
+                invoiceDate: document.getElementById('ptInvoiceDate').value,
+                time: document.getElementById('ptTime').value || now.toTimeString().slice(0,8),
+                referrals: document.getElementById('ptReferrals').value.trim(),
+                createdAt: now.toISOString()
+            };
+            const patients = getPatients();
+            patients.unshift(patient);
+            localStorage.setItem(PATIENTS_KEY, JSON.stringify(patients.slice(0,500)));
+            localStorage.setItem(ACTIVE_PATIENT_KEY, String(patient.id));
+            displayPatientInfo(patient);
+            renderPatientList();
+            resetPatientForm();
+            showToast('Patient saved and selected for reports');
+        }
+        function selectPatient(id) {
+            const patient = getPatients().find(p => String(p.id) === String(id));
+            if (!patient) return;
+            localStorage.setItem(ACTIVE_PATIENT_KEY, String(patient.id));
+            displayPatientInfo(patient);
+            closePatientEntry();
+            showToast('Patient selected for report');
+        }
+        function deletePatient(id) {
+            const patients = getPatients().filter(p => String(p.id) !== String(id));
+            localStorage.setItem(PATIENTS_KEY, JSON.stringify(patients));
+            if (String(localStorage.getItem(ACTIVE_PATIENT_KEY)) === String(id)) {
+                localStorage.removeItem(ACTIVE_PATIENT_KEY);
+                displayPatientInfo(null);
+            }
+            renderPatientList();
+        }
+        function renderPatientList() {
+            const container = document.getElementById('patientListContainer');
+            const patients = getPatients();
+            if (!patients.length) {
+                container.innerHTML = '<div style="padding:12px 0;color:#64748b;font-size:12px;">No patient saved yet.</div>';
+                return;
+            }
+            container.innerHTML = patients.map(p => `
+                <div class="patient-list-row">
+                    <div><strong>${escapePatientText(p.patientName)}</strong><span style="color:#64748b;">${escapePatientText(p.age || '')} ${p.gender ? ' • ' + escapePatientText(p.gender) : ''} ${p.invoiceNo ? ' • Invoice: ' + escapePatientText(p.invoiceNo) : ''}</span></div>
+                    <div style="display:flex;gap:6px;flex-shrink:0;">
+                        <button type="button" class="act-btn save" onclick="selectPatient(${Number(p.id)})">Use</button>
+                        <button type="button" class="act-btn" style="color:#fecaca;" onclick="deletePatient(${Number(p.id)})">Delete</button>
+                    </div>
+                </div>`).join('');
+        }
+        function escapePatientText(value) {
+            return String(value == null ? '' : value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        }
+
+        function getSavedReports() {
+            try { return JSON.parse(localStorage.getItem(REPORTS_KEY)) || []; }
+            catch { return []; }
+        }
+
+        function updateSavedBadge() {
+            document.getElementById('savedCount').innerText = getSavedReports().length;
+        }
+
+        function saveReport() {
+            const rows = [];
+            document.querySelectorAll('#findingsList .finding-row').forEach(r => {
+                rows.push({
+                    label: r.querySelector('.organ-col').innerHTML,
+                    html: r.querySelector('.desc-col').innerHTML
+                });
+            });
+
+            const record = {
+                id: Date.now(),
+                savedAt: new Date().toLocaleString(),
+                code: currentCode,
+                title: document.getElementById('reportTitle').innerHTML,
+                rows,
+                extraDisplay: document.getElementById('extraNoteWrap').style.display,
+                extraHtml: document.getElementById('extraNote').innerHTML,
+                impression: document.getElementById('reportImpression').innerHTML,
+                patient: getActivePatient()
+            };
+
+            const list = getSavedReports();
+            list.unshift(record);
+            localStorage.setItem(REPORTS_KEY, JSON.stringify(list.slice(0, 100)));
+            updateSavedBadge();
+            showToast('Report saved successfully');
+        }
+
+        function openSavedModal() {
+            const container = document.getElementById('savedListContainer');
+            const list = getSavedReports();
+            if (!list.length) {
+                container.innerHTML = `<div style="text-align:center;padding:30px;color:#64748b;font-size:12.5px;">No saved reports yet. Click <b>Save</b> after editing a report.</div>`;
+            } else {
+                container.innerHTML = list.map(item => `
+                    <div class="saved-item">
+                        <div>
+                            <div style="font-size:12.5px;font-weight:700;"><span style="font-size:11px;background:#d1fae5;color:#065f46;padding:1px 6px;border-radius:3px;">${item.code || 'USG Report'}</span></div>
+                            <div style="font-size:11px;color:#475569;margin-top:2px;">${item.savedAt || ''}</div>
+                        </div>
+                        <div style="display:flex;gap:6px;">
+                            <button type="button" class="act-btn save" onclick="loadSavedItem(${item.id})">Load</button>
+                            <button type="button" class="act-btn" style="color:#dc2626;" onclick="deleteSavedItem(${item.id})">Delete</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            document.getElementById('savedModal').classList.add('open');
+        }
+
+        function closeSavedModal() {
+            document.getElementById('savedModal').classList.remove('open');
+        }
+
+        function loadSavedItem(id) {
+            const item = getSavedReports().find(r => r.id === id);
+            if (!item) return;
+
+            currentCode = item.code;
+            if (item.patient) {
+                const patients = getPatients();
+                if (!patients.some(p => String(p.id) === String(item.patient.id))) {
+                    patients.unshift(item.patient);
+                    localStorage.setItem(PATIENTS_KEY, JSON.stringify(patients.slice(0,500)));
+                }
+                localStorage.setItem(ACTIVE_PATIENT_KEY, String(item.patient.id));
+                displayPatientInfo(item.patient);
+            }
+            document.getElementById('reportTitle').innerHTML = item.title;
+            document.getElementById('reportImpression').innerHTML = item.impression;
+
+            const frag = document.createDocumentFragment();
+            item.rows.forEach(r => frag.appendChild(createRowElement(r.label, r.html)));
+            findingsList.innerHTML = '';
+            findingsList.appendChild(frag);
+
+            document.getElementById('extraNoteWrap').style.display = item.extraDisplay || 'none';
+            document.getElementById('extraNote').innerHTML = item.extraHtml || '';
+
+            closeSavedModal();
+            showToast('Saved report loaded');
+        }
+
+        function deleteSavedItem(id) {
+            const updated = getSavedReports().filter(r => r.id !== id);
+            localStorage.setItem(REPORTS_KEY, JSON.stringify(updated));
+            updateSavedBadge();
+            openSavedModal();
+        }
+
+        function clearSavedHistory() {
+            localStorage.removeItem(REPORTS_KEY);
+            updateSavedBadge();
+            openSavedModal();
+            showToast("Cleared saved history");
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            document.getElementById('toastText').innerText = msg;
+            box.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => box.classList.remove('show'), 2200);
+        }
+    </script>
+
+</body></html>
