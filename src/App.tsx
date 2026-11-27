@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { HorizontalRuler, VerticalRuler } from './components/PageRuler';
 import { PageSetupModal } from './components/PageSetupModal';
 import { PatientEntryModal } from './components/PatientEntryModal';
+import { OfflineIndicator, PWAInstallButton } from './components/PWAInstallButton';
 import { SavedReportsModal } from './components/SavedReportsModal';
 import {
   DEFAULT_PAGE_SETUP,
@@ -21,16 +22,14 @@ import {
   SavedReportRecord,
 } from './types/usg';
 
-const STORAGE_KEYS = {
-  HEADER: 'ultra_clinic_header_v2',
-  PAGE_SETUP: 'ultra_page_setup_v2',
-  LEGACY_PREFS: 'ultra_layout_prefs_v1',
-  REPORTS: 'ultra_saved_reports_v2',
-  PATIENTS: 'ultra_patient_records_v1',
-  ACTIVE_PATIENT: 'ultra_active_patient_v1',
-  INVOICE_COUNTER: 'ultra_invoice_counter_v1',
-  DOCTORS: 'usg_saved_doctor_list_v1',
-};
+import {
+  STORAGE_KEYS,
+  exportFullBackupJson,
+  importFullBackupJson,
+  requestPersistentStorage,
+  restoreMissingFromIndexedDB,
+  saveWithBackup,
+} from './utils/offlineStorage';
 
 const DEFAULT_HEADER: ClinicHeaderData = {
   clinicName: 'MAYO DIAGNOSTIC & HOSPITAL',
@@ -137,20 +136,47 @@ export default function App() {
     return DEFAULT_HEADER;
   });
 
-  // ---------------- Report Content State ----------------
-  const [currentCode, setCurrentCode] = useState<string>('WA-M');
+  // ---------------- Report Content State (with Draft Recovery) ----------------
+  const [initialDraft] = useState<{
+    code: string;
+    title: string;
+    rows: FindingRowData[];
+    extraHtml: string;
+    showExtra: boolean;
+    impressionHtml: string;
+  } | null>(() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.ACTIVE_DRAFT);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.rows) && parsed.rows.length > 0) {
+          return parsed;
+        }
+      }
+    } catch {
+      // ignore
+    }
+    return null;
+  });
+
+  const [currentCode, setCurrentCode] = useState<string>(() => initialDraft?.code || 'WA-M');
   const [reportVersion, setReportVersion] = useState<number>(1);
-  const [reportTitle, setReportTitle] = useState<string>(USG_TEMPLATES[0].title);
+  const [reportTitle, setReportTitle] = useState<string>(() => initialDraft?.title || USG_TEMPLATES[0].title);
   const [rows, setRows] = useState<FindingRowData[]>(() =>
+    initialDraft?.rows ||
     USG_TEMPLATES[0].rows.map((r, i) => ({
       id: `row-${i}-${Date.now()}`,
       label: r.label,
       html: r.text.replace(/\n/g, '<br>'),
     }))
   );
-  const [extraHtml, setExtraHtml] = useState<string>(USG_TEMPLATES[0].extra);
-  const [showExtra, setShowExtra] = useState<boolean>(Boolean(USG_TEMPLATES[0].extra));
-  const [impressionHtml, setImpressionHtml] = useState<string>(USG_TEMPLATES[0].impression);
+  const [extraHtml, setExtraHtml] = useState<string>(() => initialDraft?.extraHtml ?? USG_TEMPLATES[0].extra);
+  const [showExtra, setShowExtra] = useState<boolean>(() =>
+    initialDraft ? Boolean(initialDraft.showExtra) : Boolean(USG_TEMPLATES[0].extra)
+  );
+  const [impressionHtml, setImpressionHtml] = useState<string>(
+    () => initialDraft?.impressionHtml || USG_TEMPLATES[0].impression
+  );
   const [impressionBoxed, setImpressionBoxed] = useState<boolean>(false);
 
   // ---------------- Search & Dropdown ----------------
@@ -228,14 +254,85 @@ export default function App() {
   const impressionRef = useRef<HTMLElement | null>(null);
   const savedRangeRef = useRef<Range | null>(null);
 
-  // ---------------- Persist Page Setup & Inject Exact @page Print Rule ----------------
+  // ---------------- Persist Page Setup & Protect Offline Storage ----------------
   useEffect(() => {
+    saveWithBackup(STORAGE_KEYS.PAGE_SETUP, JSON.stringify(pageSetup));
+  }, [pageSetup]);
+
+  const hydrateAllFromStorage = useCallback(() => {
     try {
-      localStorage.setItem(STORAGE_KEYS.PAGE_SETUP, JSON.stringify(pageSetup));
+      const ps = localStorage.getItem(STORAGE_KEYS.PAGE_SETUP);
+      if (ps) setPageSetup({ ...DEFAULT_PAGE_SETUP, ...JSON.parse(ps) });
+
+      const hd = localStorage.getItem(STORAGE_KEYS.HEADER);
+      if (hd) setHeaderData({ ...DEFAULT_HEADER, ...JSON.parse(hd) });
+
+      const pts = localStorage.getItem(STORAGE_KEYS.PATIENTS);
+      if (pts) setPatients(JSON.parse(pts) || []);
+
+      const act = localStorage.getItem(STORAGE_KEYS.ACTIVE_PATIENT);
+      if (act !== null) setActivePatientId(act);
+
+      const inv = parseInt(localStorage.getItem(STORAGE_KEYS.INVOICE_COUNTER) || '', 10);
+      if (!isNaN(inv) && inv >= 1) setNextInvoiceNo(inv);
+
+      const docs = localStorage.getItem(STORAGE_KEYS.DOCTORS);
+      if (docs) {
+        const parsedDocs = JSON.parse(docs);
+        if (Array.isArray(parsedDocs)) setDoctors(parsedDocs);
+      }
+
+      const reps = localStorage.getItem(STORAGE_KEYS.REPORTS);
+      if (reps) setSavedReports(JSON.parse(reps) || []);
     } catch {
       // ignore
     }
-  }, [pageSetup]);
+  }, []);
+
+  useEffect(() => {
+    void requestPersistentStorage();
+    void restoreMissingFromIndexedDB().then((restored) => {
+      if (restored) {
+        hydrateAllFromStorage();
+      }
+    });
+  }, [hydrateAllFromStorage]);
+
+  const saveActiveDraftSnapshot = useCallback(() => {
+    try {
+      const liveRows: FindingRowData[] = [];
+      if (findingsListRef.current) {
+        Array.from(findingsListRef.current.children).forEach((el, idx) => {
+          if (el.classList.contains('page-break-marker')) {
+            liveRows.push({ id: `draft-pb-${idx}`, label: '', html: '', isPageBreak: true });
+          } else if (el.classList.contains('finding-row')) {
+            const organEl = el.querySelector('.organ-col');
+            const descEl = el.querySelector('.desc-col');
+            liveRows.push({
+              id: `draft-row-${idx}`,
+              label: organEl ? organEl.innerHTML : '',
+              html: descEl ? descEl.innerHTML : '',
+            });
+          }
+        });
+      }
+      const draftPayload = {
+        code: currentCode,
+        title: reportTitleRef.current ? reportTitleRef.current.innerHTML : reportTitle,
+        rows: liveRows.length ? liveRows : rows,
+        extraHtml: extraNoteRef.current ? extraNoteRef.current.innerHTML : extraHtml,
+        showExtra,
+        impressionHtml: impressionRef.current ? impressionRef.current.innerHTML : impressionHtml,
+      };
+      saveWithBackup(STORAGE_KEYS.ACTIVE_DRAFT, JSON.stringify(draftPayload));
+    } catch {
+      // ignore
+    }
+  }, [currentCode, extraHtml, impressionHtml, reportTitle, rows, showExtra]);
+
+  useEffect(() => {
+    saveActiveDraftSnapshot();
+  }, [currentCode, reportVersion, rows.length, showExtra, saveActiveDraftSnapshot]);
 
   const effectiveDims = useMemo(() => {
     const base =
@@ -394,7 +491,7 @@ export default function App() {
 
     const next = [record, ...savedReports].slice(0, 100);
     setSavedReports(next);
-    localStorage.setItem(STORAGE_KEYS.REPORTS, JSON.stringify(next));
+    saveWithBackup(STORAGE_KEYS.REPORTS, JSON.stringify(next));
     showToast('Report saved successfully');
   }, [activePatientId, currentCode, extraHtml, impressionHtml, patients, reportTitle, savedReports, showExtra, showToast]);
 
@@ -404,11 +501,11 @@ export default function App() {
       setPatients((prev) => {
         if (prev.some((p) => String(p.id) === String(item.patient!.id))) return prev;
         const next = [item.patient!, ...prev].slice(0, 500);
-        localStorage.setItem(STORAGE_KEYS.PATIENTS, JSON.stringify(next));
+        saveWithBackup(STORAGE_KEYS.PATIENTS, JSON.stringify(next));
         return next;
       });
       setActivePatientId(String(item.patient.id));
-      localStorage.setItem(STORAGE_KEYS.ACTIVE_PATIENT, String(item.patient.id));
+      saveWithBackup(STORAGE_KEYS.ACTIVE_PATIENT, String(item.patient.id));
     }
     setReportTitle(item.title);
     setRows(
@@ -430,13 +527,42 @@ export default function App() {
   const deleteSavedItem = (id: number) => {
     const next = savedReports.filter((r) => r.id !== id);
     setSavedReports(next);
-    localStorage.setItem(STORAGE_KEYS.REPORTS, JSON.stringify(next));
+    saveWithBackup(STORAGE_KEYS.REPORTS, JSON.stringify(next));
   };
 
   const clearSavedHistory = () => {
     setSavedReports([]);
-    localStorage.removeItem(STORAGE_KEYS.REPORTS);
+    saveWithBackup(STORAGE_KEYS.REPORTS, '[]');
     showToast('Cleared saved history');
+  };
+
+  const handleExportBackup = () => {
+    const json = exportFullBackupJson();
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `UltraReport-Backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Full offline backup downloaded');
+  };
+
+  const handleImportBackup = async (file: File) => {
+    try {
+      const text = await file.text();
+      const res = importFullBackupJson(text);
+      if (!res.ok) {
+        showToast('Invalid backup file');
+        return;
+      }
+      hydrateAllFromStorage();
+      setReportVersion((v) => v + 1);
+      setIsSavedModalOpen(false);
+      showToast('Backup restored successfully');
+    } catch {
+      showToast('Could not read backup file');
+    }
   };
 
   // ---------------- Patient & Doctor Handlers ----------------
@@ -483,11 +609,11 @@ export default function App() {
 
     const next = [finalPatient, ...patients].slice(0, 500);
     setPatients(next);
-    localStorage.setItem(STORAGE_KEYS.PATIENTS, JSON.stringify(next));
+    saveWithBackup(STORAGE_KEYS.PATIENTS, JSON.stringify(next));
     setActivePatientId(String(finalPatient.id));
-    localStorage.setItem(STORAGE_KEYS.ACTIVE_PATIENT, String(finalPatient.id));
+    saveWithBackup(STORAGE_KEYS.ACTIVE_PATIENT, String(finalPatient.id));
     setNextInvoiceNo(updatedNextCounter);
-    localStorage.setItem(STORAGE_KEYS.INVOICE_COUNTER, String(updatedNextCounter));
+    saveWithBackup(STORAGE_KEYS.INVOICE_COUNTER, String(updatedNextCounter));
     showToast(`Patient saved (Invoice #${finalInvoiceNo})`);
   };
 
@@ -513,9 +639,9 @@ export default function App() {
     const finalUpdated: PatientRecord = { ...updated, invoiceNo: finalInv };
     const next = patients.map((p) => (p.id === finalUpdated.id ? finalUpdated : p));
     setPatients(next);
-    localStorage.setItem(STORAGE_KEYS.PATIENTS, JSON.stringify(next));
+    saveWithBackup(STORAGE_KEYS.PATIENTS, JSON.stringify(next));
     setActivePatientId(String(finalUpdated.id));
-    localStorage.setItem(STORAGE_KEYS.ACTIVE_PATIENT, String(finalUpdated.id));
+    saveWithBackup(STORAGE_KEYS.ACTIVE_PATIENT, String(finalUpdated.id));
 
     if (/^\d+$/.test(finalInv)) {
       const parsed = parseInt(finalInv, 10);
@@ -523,7 +649,7 @@ export default function App() {
         let nextCnt = parsed + 1;
         while (usedByOthers.has(String(nextCnt))) nextCnt += 1;
         setNextInvoiceNo(nextCnt);
-        localStorage.setItem(STORAGE_KEYS.INVOICE_COUNTER, String(nextCnt));
+        saveWithBackup(STORAGE_KEYS.INVOICE_COUNTER, String(nextCnt));
       }
     }
   };
@@ -541,7 +667,7 @@ export default function App() {
 
   const handleSelectPatient = (patient: PatientRecord) => {
     setActivePatientId(String(patient.id));
-    localStorage.setItem(STORAGE_KEYS.ACTIVE_PATIENT, String(patient.id));
+    saveWithBackup(STORAGE_KEYS.ACTIVE_PATIENT, String(patient.id));
     setIsPatientModalOpen(false);
     showToast('Patient selected for report');
   };
@@ -549,10 +675,10 @@ export default function App() {
   const handleDeletePatient = (id: number) => {
     const next = patients.filter((p) => p.id !== id);
     setPatients(next);
-    localStorage.setItem(STORAGE_KEYS.PATIENTS, JSON.stringify(next));
+    saveWithBackup(STORAGE_KEYS.PATIENTS, JSON.stringify(next));
     if (String(activePatientId) === String(id)) {
       setActivePatientId(null);
-      localStorage.removeItem(STORAGE_KEYS.ACTIVE_PATIENT);
+      saveWithBackup(STORAGE_KEYS.ACTIVE_PATIENT, '');
     }
   };
 
@@ -563,7 +689,7 @@ export default function App() {
     }
     const next = [...doctors, name];
     setDoctors(next);
-    localStorage.setItem(STORAGE_KEYS.DOCTORS, JSON.stringify(next));
+    saveWithBackup(STORAGE_KEYS.DOCTORS, JSON.stringify(next));
     showToast('Doctor added to list');
     return { ok: true, index: next.length - 1, message: 'Added' };
   };
@@ -572,7 +698,7 @@ export default function App() {
   const saveHeaderField = (field: keyof ClinicHeaderData, value: string) => {
     setHeaderData((prev) => {
       const next = { ...prev, [field]: value };
-      localStorage.setItem(STORAGE_KEYS.HEADER, JSON.stringify(next));
+      saveWithBackup(STORAGE_KEYS.HEADER, JSON.stringify(next));
       return next;
     });
   };
@@ -1021,6 +1147,8 @@ export default function App() {
             <button type="button" className="act-btn print" onClick={() => window.print()}>
               Print {pageSetup.paperSize}
             </button>
+
+            <PWAInstallButton />
           </div>
         </div>
 
@@ -2214,7 +2342,9 @@ export default function App() {
               onKeyUp={() => {
                 saveSelection();
                 updateRibbonStates();
+                saveActiveDraftSnapshot();
               }}
+              onBlur={saveActiveDraftSnapshot}
               onMouseUp={() => {
                 saveSelection();
                 updateRibbonStates();
@@ -2591,6 +2721,8 @@ export default function App() {
         onLoad={loadSavedItem}
         onDelete={deleteSavedItem}
         onClearAll={clearSavedHistory}
+        onExportBackup={handleExportBackup}
+        onImportBackup={handleImportBackup}
       />
 
       {/* TOAST BANNER */}
@@ -2600,6 +2732,8 @@ export default function App() {
           <span>{toastMsg}</span>
         </div>
       )}
+
+      <OfflineIndicator />
     </div>
   );
 }

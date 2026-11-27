@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { SavedReportRecord } from '../types/usg';
 
 interface SavedReportsModalProps {
@@ -8,6 +8,8 @@ interface SavedReportsModalProps {
   onLoad: (report: SavedReportRecord) => void;
   onDelete: (id: number) => void;
   onClearAll: () => void;
+  onExportBackup: () => void;
+  onImportBackup: (file: File) => void;
 }
 
 export const SavedReportsModal: React.FC<SavedReportsModalProps> = ({
@@ -17,7 +19,11 @@ export const SavedReportsModal: React.FC<SavedReportsModalProps> = ({
   onLoad,
   onDelete,
   onClearAll,
+  onExportBackup,
+  onImportBackup,
 }) => {
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
   if (!isOpen) return null;
 
   return (
@@ -25,7 +31,7 @@ export const SavedReportsModal: React.FC<SavedReportsModalProps> = ({
       <div className="modal-card" onClick={(e) => e.stopPropagation()}>
         <div className="modal-head">
           <div>
-            <strong style={{ fontSize: '13.5px' }}>Saved USG Reports</strong>
+            <strong style={{ fontSize: '13.5px' }}>Saved USG Reports &amp; Offline Backup</strong>
             <div style={{ fontSize: '11px', color: '#94a3b8' }}>
               Click &quot;Load&quot; to edit or reprint any saved patient report
             </div>
@@ -88,25 +94,64 @@ export const SavedReportsModal: React.FC<SavedReportsModalProps> = ({
             background: '#f8fafc',
             borderTop: '1px solid #e2e8f0',
             display: 'flex',
+            flexWrap: 'wrap',
+            gap: '8px',
             justifyContent: 'space-between',
+            alignItems: 'center',
           }}
         >
-          <button
-            type="button"
-            className="act-btn"
-            style={{ background: '#fee2e2', color: '#b91c1c', borderColor: '#fca5a5' }}
-            onClick={onClearAll}
-          >
-            Clear All
-          </button>
-          <button
-            type="button"
-            className="act-btn"
-            style={{ background: '#fff', color: '#334155', borderColor: '#cbd5e1' }}
-            onClick={onClose}
-          >
-            Close
-          </button>
+          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              className="act-btn"
+              style={{ background: '#0284c7', color: '#fff', borderColor: '#0284c7' }}
+              onClick={onExportBackup}
+              title="Download full backup (patients, doctors, reports, settings)"
+            >
+              ⬇ Backup (.json)
+            </button>
+            <button
+              type="button"
+              className="act-btn"
+              style={{ background: '#ffffff', color: '#0f172a', borderColor: '#cbd5e1' }}
+              onClick={() => fileInputRef.current?.click()}
+              title="Restore from a previously exported .json backup file"
+            >
+              ⬆ Restore
+            </button>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="application/json,.json"
+              style={{ display: 'none' }}
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (file) {
+                  onImportBackup(file);
+                  e.target.value = '';
+                }
+              }}
+            />
+          </div>
+
+          <div style={{ display: 'flex', gap: '6px' }}>
+            <button
+              type="button"
+              className="act-btn"
+              style={{ background: '#fee2e2', color: '#b91c1c', borderColor: '#fca5a5' }}
+              onClick={onClearAll}
+            >
+              Clear All
+            </button>
+            <button
+              type="button"
+              className="act-btn"
+              style={{ background: '#fff', color: '#334155', borderColor: '#cbd5e1' }}
+              onClick={onClose}
+            >
+              Close
+            </button>
+          </div>
         </div>
       </div>
     </div>
